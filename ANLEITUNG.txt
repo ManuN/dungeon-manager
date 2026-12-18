@@ -1,0 +1,78 @@
+DUNGEON MANAGER AUFS ANDROID-TABLET
+===================================
+
+Dieser Ordner enthält alles, was auf GitHub gehört:
+  index.html              die App (dieselbe Datei wie dm-werkzeug.html)
+  manifest.webmanifest    Name, Farben und Symbol der App
+  sw.js                   sorgt dafür, dass die App offline startet
+  icon-192.png, icon-512.png, icon-maskable-512.png   App-Symbole
+
+Deine Welten, Kampagnen, Bilder und Musik kommen NICHT auf GitHub.
+Die bleiben auf deinen Geräten.
+
+
+1. EINMALIG: AUF GITHUB HOCHLADEN (ca. 5 Minuten, am PC)
+--------------------------------------------------------
+1. github.com öffnen und anmelden.
+2. Oben rechts "+" → "New repository".
+   Name: dungeon-manager
+   Sichtbarkeit: Public
+   Haken bei "Add a README file"
+   → "Create repository"
+3. Im neuen Repository: "Add file" → "Upload files".
+   Alle Dateien aus diesem Ordner hineinziehen, OHNE diese Anleitung.
+   Unten "Commit changes".
+4. Oben "Settings" → links "Pages".
+   Unter "Build and deployment": Source "Deploy from a branch",
+   Branch "main", Ordner "/ (root)" → "Save".
+5. Ein bis zwei Minuten warten. Oben auf der Pages-Seite erscheint die Adresse:
+   https://DEINNAME.github.io/dungeon-manager/
+
+
+2. AUFS TABLET INSTALLIEREN
+---------------------------
+1. Auf dem Tablet in Chrome die Adresse von oben öffnen.
+2. Menü ⋮ → "App installieren" (oder "Zum Startbildschirm hinzufügen").
+3. Ab jetzt startest du den Dungeon Manager über das Symbol auf dem Startbildschirm,
+   im Vollbild und auch ohne Internet.
+
+Beim ersten Start fragt die App, wo sie speichern soll (siehe 3.).
+
+
+3. DATEN ZWISCHEN PC UND TABLET
+-------------------------------
+Weg A, automatisch (empfohlen): Syncthing
+  - PC: Syncthing installieren (syncthing.net).
+  - Tablet: "Syncthing-Fork" aus F-Droid installieren.
+  - Beide Geräte koppeln und deinen Dungeon-Manager-Ordner vom PC
+    mit einem Ordner auf dem Tablet teilen (z. B. Dokumente/DungeonManager).
+  - In der App auf dem Tablet beim Start "Ordner" wählen und genau diesen Ordner nehmen.
+  Dann arbeiten PC und Tablet auf denselben Dateien. Syncthing gleicht ab,
+  sobald beide Geräte im selben WLAN sind (oder übers Internet).
+
+  Schutz: Hat das andere Gerät eine Datei geändert, nachdem du sie geöffnet hast,
+  überschreibt die App nichts. Sie fragt, ob sie die neue Version laden soll.
+  Deine eigene Version landet dann vorher im Unterordner "backups".
+  Am sichersten: nicht gleichzeitig auf beiden Geräten an derselben Kampagne arbeiten.
+
+  Hinweis: Ob Chrome auf deinem Tablet den Ordnerzugriff anbietet, hängt von
+  Chrome- und Android-Version ab. Fehlt die Wahl "Ordner", nimm Weg B.
+
+Weg B, von Hand: Export und Import
+  - Am Ende: Export → die Datei landet im Download-Ordner.
+  - Per Google Drive, Mail oder Kabel aufs andere Gerät bringen → Import.
+  Wichtig: immer nur auf dem Gerät weiterarbeiten, auf dem der neueste Stand ist.
+
+
+4. UPDATES
+----------
+Neue Version von mir bekommen? Auf GitHub im Repository:
+"Add file" → "Upload files" → die neue index.html hineinziehen (ersetzt die alte)
+→ "Commit changes". Beim nächsten Start mit Internet hat das Tablet die neue Version.
+Die neue dm-werkzeug.html vorher in index.html umbenennen.
+
+
+5. WAS ÖFFENTLICH IST
+---------------------
+Wer die Adresse kennt, kann eine LEERE App öffnen. Deine Daten sieht niemand.
+Im Repository liegt nur der Programmcode mit SRD-Texten (CC BY 4.0).
