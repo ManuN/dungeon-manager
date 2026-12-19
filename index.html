@@ -3189,6 +3189,37 @@ button.k-wz { font: inherit; border: 0; background: none; }
 .marke-version-schmal { display: none; }
 .nav-schmal .marke { flex-direction: column; gap: .15rem; }
 .nav-schmal .marke-version-schmal { display: block; font-size: .55rem; opacity: .6; letter-spacing: .02em; font-family: var(--font-text, system-ui, sans-serif); }
+.wert-sym { width: 1em; height: 1em; vertical-align: -.14em; margin-right: .22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; }
+.wert-sym.rk { color: #6f86a6; fill: color-mix(in srgb, #6f86a6 22%, transparent); }
+.wert-sym.tp { color: #c4474f; fill: color-mix(in srgb, #c4474f 22%, transparent); }
+.st-kampfliste li > .wert-sym { justify-self: end; }
+.k-wert-knopf { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; border-radius: 8px; cursor: pointer; background: var(--flaeche); border: 1px solid var(--linie); }
+.k-wert-knopf svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.k-wert-knopf.schaden { color: var(--gefahr-text); border-color: color-mix(in srgb, var(--gefahr-text) 40%, var(--linie)); }
+.k-wert-knopf.heilen { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--linie)); }
+.k-wert-knopf.schaden:hover { background: color-mix(in srgb, var(--gefahr-text) 10%, var(--flaeche)); }
+.k-wert-knopf.heilen:hover { background: color-mix(in srgb, var(--ok) 10%, var(--flaeche)); }
+@media (pointer: coarse) { :root:not(.touch-aus) .k-wert-knopf { width: 2.6rem; height: 2.6rem; } }
+.import-bericht { margin: .4rem 0 0; padding-left: 1.1rem; } .import-bericht li { margin: .2rem 0; }
+.warn-text { color: var(--gefahr-text); }
+/* ---------- 1.23: Tablet (Galaxy Tab S7) ---------- */
+@media (pointer: coarse) {
+  /* Tischleiste scrollt mit, dafür bleiben die Reiter oben erreichbar */
+  :root:not(.touch-aus) .tischleiste { position: static !important; }
+  :root:not(.touch-aus) .st-tabs { position: sticky; top: calc(-1 * var(--inhalt-oben, 40px)); z-index: 6; background: var(--grund); padding-top: .2rem; }
+  :root:not(.touch-aus) #inhalt { --inhalt-oben: 40px; }
+  :root:not(.touch-aus) .tl-tasten { display: none !important; }   /* kein Keyboard am Tablet */
+  /* Viele Filter in einer Zeile zum Wischen statt in vier Zeilen */
+  :root:not(.touch-aus) .regel-steuerung .segment[role="radiogroup"], :root:not(.touch-aus) .segment.sf-reiter, :root:not(.touch-aus) .e-reiter {
+    flex-wrap: nowrap !important; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; max-width: 100%;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent); }
+  :root:not(.touch-aus) .regel-steuerung .segment[role="radiogroup"] > label, :root:not(.touch-aus) .segment.sf-reiter > label, :root:not(.touch-aus) .e-reiter > * { flex: none; white-space: nowrap; }
+  :root:not(.touch-aus) .regel-steuerung .segment[role="radiogroup"]::-webkit-scrollbar, :root:not(.touch-aus) .segment.sf-reiter::-webkit-scrollbar, :root:not(.touch-aus) .e-reiter::-webkit-scrollbar { display: none; }
+}
+@media (pointer: coarse) {
+  /* Speicherstand unten rechts statt über den Reitern */
+  :root:not(.touch-aus) .stand-anzeige { top: auto !important; bottom: calc(.6rem + env(safe-area-inset-bottom, 0px)) !important; right: .6rem !important; opacity: .85; font-size: .72rem; }
+}
 </style>
 </head>
 <body>
@@ -3869,7 +3900,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* ============================================================
    Konstanten
    ============================================================ */
-const VERSION = '1.22.3';
+const VERSION = '1.23.0';
 const FORMAT_WELT = 'dm-werkzeug-welt';
 const FORMAT_KAMPAGNE = 'dm-werkzeug-kampagne';
 const FORMAT_EXPORT = 'dm-werkzeug-welt-export';
@@ -4589,15 +4620,15 @@ function modal(html, einrichten, klasse = '') {
 }
 
 // knoepfe: [{ wert, text, art: 'knopf' | 'knopf-gefahr' | 'knopf-leise' }]
-function frage({ titel, text, knoepfe, erklaerung }) {
+function frage({ titel, text, knoepfe, erklaerung, html: zusatz = '', nurOk = false }) {
   const html = `<h2 id="modal-titel">${esc(titel)}</h2><p>${esc(text)}</p>
-    ${erklaerung ? `<ul class="frage-liste">${erklaerung.map(([t, x]) => `<li><b>${esc(t)}:</b> ${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${erklaerung ? `<ul class="frage-liste">${erklaerung.map(([t, x]) => `<li><b>${esc(t)}:</b> ${esc(x)}</li>`).join('')}</ul>` : ''}${zusatz}
     <div class="knopfreihe rechts">
-      <button type="button" class="knopf-leise" data-abbrechen>Abbrechen</button>
+      ${nurOk ? '' : '<button type="button" class="knopf-leise" data-abbrechen>Abbrechen</button>'}
       ${knoepfe.map(k => `<button type="button" class="${k.art || 'knopf'}" data-wert="${esc(k.wert)}">${esc(k.text)}</button>`).join('')}
     </div>`;
   return modal(html, (hg, zu) => {
-    $('[data-abbrechen]', hg).onclick = () => zu(null);
+    const ab = $('[data-abbrechen]', hg); if (ab) ab.onclick = () => zu(null);
     const kn = $$('[data-wert]', hg);
     kn.forEach(b => { b.onclick = () => zu(b.dataset.wert); });
     kn[kn.length - 1]?.focus();
@@ -4792,7 +4823,29 @@ addEventListener('scroll', ev => { if (ERKL.offen && !ev.target.closest?.('#erkl
 addEventListener('resize', () => erklZu());
 addEventListener('hashchange', () => erklZu());
 
+// Nach dem Import startet die App neu: dann zusammenfassen, was angekommen ist, und das Regelwerk prüfen
+async function importBerichtZeigen() {
+  let b; try { b = JSON.parse(localStorage.getItem('dm-import-bericht') || 'null'); localStorage.removeItem('dm-import-bericht'); } catch { return; }
+  if (!b) return;
+  for (let i = 0; i < 40 && !S.welt; i++) await new Promise(r => setTimeout(r, 250));
+  const srd = b.quellen.find(q => q[0] === 'srd');
+  let regel = '';
+  if (srd) {
+    R = null; await regelnLaden().catch(() => null); await dbLaden(true).catch(() => {});
+    regel = R ? `<li><b>Regelwerk:</b> geladen, ${R.eintraege.filter(e => e.art === 'regel').length} Regeln, ${R.eintraege.filter(e => e.art === 'zauber').length} Zauber, ${R.eintraege.filter(e => e.art === 'monster').length} Monster</li>`
+      : `<li class="warn-text"><b>Regelwerk:</b> ${srd[2]} Dateien übernommen, aber die Regeln ließen sich nicht laden. Importiere das SRD-Paket auf der Seite Regelwerk.</li>`;
+  }
+  const html = `<ul class="import-bericht">
+    ${b.welten.length ? `<li><b>Welten:</b> ${b.welten.map(esc).join(', ')}</li>` : ''}
+    ${b.quellen.filter(q => q[0] !== 'srd').map(([, t, z]) => `<li><b>${esc(t)}:</b> ${z} ${z === 1 ? 'Datei' : 'Dateien'}</li>`).join('')}
+    ${regel || '<li class="hinweis"><b>Regelwerk:</b> nicht im Import enthalten</li>'}
+    ${b.einst ? '<li><b>Einstellungen</b> übernommen</li>' : ''}
+    ${b.fehler?.length ? `<li class="warn-text">Nicht schreibbar: ${b.fehler.map(esc).join(', ')}</li>` : ''}</ul>`;
+  await frage({ titel: 'Import abgeschlossen', text: `${Number(b.n).toLocaleString('de-DE')} Dateien übernommen.`, html, knoepfe: [{ wert: 'ok', text: 'OK', art: 'knopf' }], nurOk: true });
+}
+
 async function start() {
+  setTimeout(() => importBerichtZeigen().catch(e => console.warn(e)), 600);
   designAnwenden(await einst.get('design'));
   bedienungAnwenden(await einst.get('bedienung'));
   erklModusAnwenden(await einst.get('erklaerungen'));
@@ -5183,7 +5236,7 @@ async function allesExportieren({ welten = null, quellen = null, einstellungenMi
   meldung('Alles wird eingesammelt …');
   const enc = new TextEncoder(), dateien = [], quellenInfo = [], fehlend = [];
   let bytes = 0;
-  const dazu = async (name, blob) => { const d = new Uint8Array(await blob.arrayBuffer()); bytes += d.length; dateien.push({ name, daten: d }); };
+  const dazu = async (name, blob) => { bytes += blob.size; dateien.push({ name, blob }); };
   for (const w of welten) for (const f of await speicherDateienSammeln(`welten/${w}`)) await dazu('speicher/' + f.pfad, f.blob);
   for (const [id, q, titel] of KLON_QUELLEN()) {
     if (!quellen.includes(id)) continue;
@@ -5195,9 +5248,14 @@ async function allesExportieren({ welten = null, quellen = null, einstellungenMi
   const weltNamen = [];
   for (const id of welten) weltNamen.push({ id, name: await weltNameVon(id) });
   const inhalt = { format: FORMAT_ALLES, version: VERSION, exportiert: new Date().toISOString(), welten: weltNamen, quellen: quellenInfo, einstellungen, mitEinstellungen: einstellungenMit };
-  dateien.unshift({ name: 'alles.json', daten: enc.encode(json(inhalt)) });
-  if (bytes > 3.5e9) { meldung('Das sind über 3,5 GB, zu viel für eine ZIP-Datei. Lass den Musikschatz weg oder verkleinere ihn.', 'fehler'); return; }
-  const zip = new Blob([zipBauen(dateien)], { type: 'application/zip' });
+  dateien.unshift({ name: 'alles.json', blob: new Blob([enc.encode(json(inhalt))]) });
+  let gelesen = 0, gemeldet = 0;
+  const gesamtMB = Math.max(1, Math.round(bytes / 1048576));
+  if (bytes > 200 * 1048576) meldung(`ZIP wird gebaut (${gesamtMB.toLocaleString('de-DE')} MB) …`);
+  const zip = await zipBauenGross(dateien, n => {
+    gelesen += n;
+    if (bytes > 200 * 1048576 && gelesen - gemeldet > 250 * 1048576) { gemeldet = gelesen; meldung(`ZIP wird gebaut: ${Math.round(100 * gelesen / bytes)} % von ${gesamtMB.toLocaleString('de-DE')} MB …`); }
+  });
   if (ziel) { const w = await ziel.createWritable(); await w.write(zip); await w.close(); }
   else await dateiAnbieten(`dungeon-manager_${zeitstempelDatei()}.zip`, zip);
   for (const w of welten) await einst.set('sicherung:' + w, Date.now());
@@ -5205,7 +5263,7 @@ async function allesExportieren({ welten = null, quellen = null, einstellungenMi
 }
 async function allesImportieren(eintraege) {
   const kopf = eintraege.find(x => x.name === 'alles.json');
-  const inhalt = JSON.parse(new TextDecoder().decode(kopf.daten));
+  const inhalt = JSON.parse(await kopf.blob.text());
   if (inhalt.format !== FORMAT_ALLES) throw new Error('Unbekanntes Format.');
   const dateien = eintraege.filter(x => !x.name.endsWith('/') && !x.name.includes('..'));
   const speicherD = dateien.filter(x => x.name.startsWith('speicher/welten/'));
@@ -5222,6 +5280,7 @@ async function allesImportieren(eintraege) {
     <div class="ex-steuer"><button type="button" class="link-knopf" data-alle="1">Alles</button><button type="button" class="link-knopf" data-alle="0">Nichts</button></div>
     ${welten.length ? `<h3 class="ex-titel">Welten</h3>${welten.map(w => zeile(w, 'welt', nameVon(w), vorhanden.has(w) ? 'Gibt es schon: wird ersetzt, vorher legt die App eine Sicherungskopie an.' : 'Neu auf diesem Gerät.')).join('')}` : ''}
     ${quellenDa.length || nEinst ? '<h3 class="ex-titel">Für alle Welten</h3>' : ''}
+    ${zaehle('srd') ? '' : '<p class="hinweis warn-text">Das Regelwerk ist in dieser Datei nicht enthalten. Exportiere am anderen Gerät mit dem Haken „Eigene Regelwerk-Dateien“ oder importiere das SRD-Paket auf der Seite Regelwerk.</p>'}
     ${quellenDa.map(([id, , titel]) => zeile(id, 'quelle', titel, `${zaehle(id) === 1 ? 'eine Datei' : zaehle(id) + ' Dateien'}. Gleichnamige werden ersetzt, andere bleiben.`)).join('')}
     ${nEinst ? zeile('ja', 'einst', 'Einstellungen', `${nEinst}, etwa Design, Bedienung, Lautstärken und Soundboard-Belegung. Speicherort und Ordnerzugriffe bleiben, wie sie sind.`) : ''}
     <p class="hinweis">Was es nur auf diesem Gerät gibt, bleibt erhalten.</p>
@@ -5243,8 +5302,8 @@ async function allesImportieren(eintraege) {
     if (!wahl.welten.includes(x.name.split('/')[2])) continue;
     const pfad = x.name.slice('speicher/'.length);
     if (/\.json$/.test(pfad) && (await S.speicher.lesen(pfad).catch(() => null)) !== null) await S.speicher.sichern(pfad).catch(() => {});
-    if (/\.json$/.test(pfad)) await S.speicher.schreiben(pfad, new TextDecoder().decode(x.daten));
-    else await S.speicher.schreibenBlob(pfad, new Blob([x.daten]));
+    if (/\.json$/.test(pfad)) await S.speicher.schreiben(pfad, await x.blob.text());
+    else await S.speicher.schreibenBlob(pfad, x.blob);
     n++;
   }
   const quellen = Object.fromEntries(KLON_QUELLEN().map(([id, q]) => [id, q]));
@@ -5252,10 +5311,17 @@ async function allesImportieren(eintraege) {
   for (const x of dateien.filter(d => d.name.startsWith('quellen/'))) {
     const [, id, ...rest] = x.name.split('/'), q = quellen[id];
     if (!q || !rest.length || !wahl.quellen.includes(id)) continue;
-    try { await q.schreibenPfad(rest.join('/'), new Blob([x.daten])); n++; } catch { if (!fehler.includes(id)) fehler.push(id); }
+    try { await q.schreibenPfad(rest.join('/'), x.blob); n++; } catch { if (!fehler.includes(id)) fehler.push(id); }
   }
   if (wahl.einst) for (const [k, v] of Object.entries(inhalt.einstellungen || {})) if (klonEinstellungErlaubt(k)) await einst.set(k, v);
   KACHEL_CACHE.clear?.();
+  try {
+    localStorage.setItem('dm-import-bericht', JSON.stringify({
+      n, fehler, einst: wahl.einst,
+      welten: wahl.welten.map(nameVon),
+      quellen: KLON_QUELLEN().filter(([id]) => wahl.quellen.includes(id) && zaehle(id)).map(([id, , titel]) => [id, titel, zaehle(id)]),
+    }));
+  } catch { /* ohne Bericht weiter */ }
   meldung(`${n.toLocaleString('de-DE')} Dateien übernommen.${fehler.length ? ` Nicht schreibbar: ${fehler.join(', ')}.` : ''} Die App startet neu …`);
   setTimeout(() => location.reload(), 900);
   return true;
@@ -5268,6 +5334,7 @@ async function exportWahlDialog() {
   await allesSpeichern();
   const welten = (await S.speicher.unterordner('welten')).filter(w => w !== 'backups');
   const namen = {}; for (const w of welten) namen[w] = await weltNameVon(w);
+  for (const [, q] of KLON_QUELLEN()) if (q.handle) { try { if ((await q.handle.queryPermission({ mode: 'read' })) !== 'granted') await q.handle.requestPermission({ mode: 'read' }); } catch { /* bleibt gesperrt */ } }
   const zahlen = {}; for (const [id, q] of KLON_QUELLEN()) zahlen[id] = await q.zaehlen();
   const speichernWaehlbar = 'showSaveFilePicker' in window && !(typeof window.claude?.use === 'function');
   const zeile = (wert, gruppe, titel, info, an = true, aus = false) => `<label class="ex-zeile"><input type="checkbox" data-gruppe="${gruppe}" value="${esc(wert)}" ${an ? 'checked' : ''} ${aus ? 'disabled' : ''}><span><b>${esc(titel)}</b><span class="hinweis">${info}</span></span></label>`;
@@ -5278,7 +5345,7 @@ async function exportWahlDialog() {
     <h3 class="ex-titel">Welten <span class="hinweis">mit Kampagnen, Abenteuern, Bildern und Kartenkacheln</span></h3>
     ${welten.map(w => zeile(w, 'welt', namen[w], w === wid() ? 'gerade geöffnet' : '')).join('')}
     <h3 class="ex-titel">Für alle Welten</h3>
-    ${KLON_QUELLEN().map(([id, , titel]) => zeile(id, 'quelle', titel, id === 'srd' ? `${anzahl(zahlen[id])}: das Nachschlagewerk mit Regeln, Zaubern und Monstern. Nur für deine eigenen Geräte, nicht zum Weitergeben.` : anzahl(zahlen[id]), !!zahlen[id], !zahlen[id])).join('')}
+    ${KLON_QUELLEN().map(([id, , titel]) => zeile(id, 'quelle', titel, id === 'srd' ? (zahlen[id] ? `${anzahl(zahlen[id])}: das Nachschlagewerk mit Regeln, Zaubern und Monstern. Nur für deine eigenen Geräte, nicht zum Weitergeben.` : `${anzahl(zahlen[id])}. Hier ist noch kein Regelwerk importiert.`) : anzahl(zahlen[id]), !!zahlen[id], !zahlen[id])).join('')}
     ${zeile('ja', 'einst', 'Einstellungen', 'Design, Bedienung, Lautstärken, Soundboard-Belegung, Reihenfolge der Navigation. Speicherort und Ordnerzugriffe bleiben auf jedem Gerät eigen.')}
     <h3 class="ex-titel">Speichern</h3>
     ${speichernWaehlbar ? `<label class="ex-zeile"><input type="radio" name="ex-ziel" value="waehlen" checked><span><b>Speicherort wählen …</b><span class="hinweis">Ordner und Dateinamen selbst festlegen, z. B. einen USB-Stick oder Cloud-Ordner.</span></span></label>
@@ -5335,8 +5402,10 @@ async function importieren(datei) {
   const istZip = kopf[0] === 0x50 && kopf[1] === 0x4B && kopf[2] === 0x03 && kopf[3] === 0x04;   // „PK“
   if (istZip) {
     try {
-      const inhalt = await zipLesen(datei);
-      if (inhalt.some(x => x.name === 'alles.json')) { await allesImportieren(inhalt); return; }
+      const blobs = await zipLesenBlobs(datei);
+      if (blobs.some(x => x.name === 'alles.json')) { await allesImportieren(blobs); return; }
+      const inhalt = [];
+      for (const x of blobs) inhalt.push({ name: x.name, daten: new Uint8Array(await x.blob.arrayBuffer()) });
       const w = inhalt.find(x => x.name === 'welt.json');
       if (!w) throw new Error('In der ZIP-Datei fehlt „welt.json“.');
       d = JSON.parse(new TextDecoder().decode(w.daten));
@@ -5496,7 +5565,8 @@ const navLinks = (liste, label) => `<nav class="navigation" aria-label="${label}
 /* Schmale Seitenleiste: nur Symbole mit kleiner Beschriftung. Automatisch unter 1000 px Breite
    (Tablet hochkant), sonst wie zuletzt gewählt. */
 let NAV_SCHMAL = null, NAV_GELADEN = false;
-const navSchmalAktiv = () => NAV_SCHMAL ?? (innerWidth < 1000);
+// Tablet quer (z. B. Galaxy Tab S7, 1280 px): standardmäßig die schmale Leiste, damit mehr Platz bleibt
+const navSchmalAktiv = () => NAV_SCHMAL ?? (innerWidth < 1000 || (matchMedia('(pointer: coarse)').matches && innerWidth < 1400));
 function navSchmalAnwenden() {
   const app = $('#app'); if (!app) return;
   const an = navSchmalAktiv(), vorher = app.classList.contains('nav-schmal');
@@ -6047,7 +6117,7 @@ async function ansichtEinstellungen(m) {
         case 'mart-neu': markerArten().push({ id: uid(), name: '', symbol: 'Punkt', farbe: '#5b3a7a' }); S.welt.aendern(); route(); break;
         case 'mart-weg': markerArten().splice(Number(b.dataset.i), 1); S.welt.aendern(); route(); break;
         case 'vorlagen-import': zipAuswahl(async d => { const n = await vorlagenImportieren(d); await dbLaden(true); return n; }, () => route()); break;
-        case 'srd-import': zipAuswahl(srdPaketImportieren, () => route()); break;
+        case 'srd-import': zipAuswahl(srdPaketImportieren, () => { if (R) srdFertigMeldung(); route(); }, true); break;
         case 'ddb-import': ddbImportDialog(); break;
         case 'musik-import': zipAuswahl(musikImportieren, () => route()); break;
         case 'sfx-import': zipAuswahl(sfxImportieren, () => route()); break;
@@ -6395,7 +6465,7 @@ async function regelnEinlesen() {
 }
 
 async function regelnImportieren(datei) {
-  if (/\.zip$/i.test(datei.name)) { await srdPaketImportieren(datei); if (!R) meldung('Im SRD-Paket fehlt die Datei „regelwerk.json“.', 'fehler'); return !!R; }
+  if (/\.zip$/i.test(datei.name)) { await srdPaketImportieren(datei); if (!R) meldung('Im SRD-Paket fehlt die Datei „regelwerk.json“.', 'fehler'); else srdFertigMeldung(); return !!R; }
   let text, p;
   try { text = await datei.text(); p = JSON.parse(text); }
   catch { meldung('Die Datei ist keine gültige JSON-Datei.', 'fehler'); return false; }
@@ -7378,6 +7448,98 @@ function zipBauen(dateien) {
   e.setUint32(0, 0x06054b50, true); e.setUint16(8, dateien.length, true); e.setUint16(10, dateien.length, true);
   e.setUint32(12, groesse, true); e.setUint32(16, offset, true);
   return new Blob([...teile, ...zentral, new Uint8Array(e.buffer)], { type: 'application/zip' });
+}
+/* ---------- Große ZIP-Dateien (Musikschatz): Dateien werden nur verwiesen, nicht kopiert; ab 4 GB ZIP64 ---------- */
+function crc32Weiter(c, bytes) {
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABELLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return c;
+}
+async function crc32Blob(blob, fortschritt) {
+  let c = 0xFFFFFFFF;
+  const leser = blob.stream().getReader();
+  for (;;) { const { done, value } = await leser.read(); if (done) break; c = crc32Weiter(c, value); fortschritt?.(value.length); }
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+// dateien: [{ name, blob }] → Blob (ohne Kompression, wie zipBauen)
+async function zipBauenGross(dateien, fortschritt) {
+  const enc = new TextEncoder(), teile = [], zentral = [], VOLL = 0xFFFFFFFF;
+  let offset = 0;
+  const u64 = (dv, o, n) => { dv.setUint32(o, n % 2 ** 32, true); dv.setUint32(o + 4, Math.floor(n / 2 ** 32), true); };
+  for (const d of dateien) {
+    const name = enc.encode(d.name), n = d.blob.size, crc = await crc32Blob(d.blob, fortschritt);
+    const gross = n >= VOLL, offGross = offset >= VOLL;
+    const lx = gross ? 20 : 0;
+    const k = new DataView(new ArrayBuffer(30 + lx));
+    k.setUint32(0, 0x04034b50, true); k.setUint16(4, gross ? 45 : 20, true); k.setUint16(6, 0x0800, true);
+    k.setUint16(12, 0x21, true); k.setUint32(14, crc, true); k.setUint32(18, gross ? VOLL : n, true); k.setUint32(22, gross ? VOLL : n, true);
+    k.setUint16(26, name.length, true); k.setUint16(28, lx, true);
+    const kopf = new Uint8Array(k.buffer);
+    if (gross) { const x = new DataView(kopf.buffer, 30); x.setUint16(0, 1, true); x.setUint16(2, 16, true); u64(x, 4, n); u64(x, 12, n); }
+    teile.push(kopf.subarray(0, 30), name, kopf.subarray(30), d.blob);
+    const zx = (gross ? 16 : 0) + (offGross ? 8 : 0), zxl = zx ? zx + 4 : 0;
+    const z = new DataView(new ArrayBuffer(46 + zxl));
+    z.setUint32(0, 0x02014b50, true); z.setUint16(4, 45, true); z.setUint16(6, gross || offGross ? 45 : 20, true); z.setUint16(8, 0x0800, true);
+    z.setUint16(14, 0x21, true); z.setUint32(16, crc, true); z.setUint32(20, gross ? VOLL : n, true); z.setUint32(24, gross ? VOLL : n, true);
+    z.setUint16(28, name.length, true); z.setUint16(30, zxl, true); z.setUint32(42, offGross ? VOLL : offset, true);
+    const zb = new Uint8Array(z.buffer);
+    if (zxl) { const x = new DataView(zb.buffer, 46); x.setUint16(0, 1, true); x.setUint16(2, zx, true); let o = 4; if (gross) { u64(x, o, n); u64(x, o + 8, n); o += 16; } if (offGross) u64(x, o, offset); }
+    zentral.push(zb.subarray(0, 46), name, zb.subarray(46));
+    offset += 30 + name.length + lx + n;
+  }
+  const cdGroesse = zentral.reduce((s2, a) => s2 + a.length, 0), cdStart = offset, anzahl = dateien.length;
+  const z64 = cdStart >= VOLL || cdGroesse >= VOLL || anzahl >= 0xFFFF;
+  const ende = [];
+  if (z64) {
+    const e64 = new DataView(new ArrayBuffer(56));
+    e64.setUint32(0, 0x06064b50, true); u64(e64, 4, 44); e64.setUint16(12, 45, true); e64.setUint16(14, 45, true);
+    u64(e64, 24, anzahl); u64(e64, 32, anzahl); u64(e64, 40, cdGroesse); u64(e64, 48, cdStart);
+    const loc = new DataView(new ArrayBuffer(20));
+    loc.setUint32(0, 0x07064b50, true); u64(loc, 8, cdStart + cdGroesse); loc.setUint32(16, 1, true);
+    ende.push(new Uint8Array(e64.buffer), new Uint8Array(loc.buffer));
+  }
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, Math.min(anzahl, 0xFFFF), true); e.setUint16(10, Math.min(anzahl, 0xFFFF), true);
+  e.setUint32(12, Math.min(cdGroesse, VOLL), true); e.setUint32(16, z64 ? VOLL : cdStart, true);
+  ende.push(new Uint8Array(e.buffer));
+  return new Blob([...teile, ...zentral, ...ende], { type: 'application/zip' });
+}
+// Liest nur das Inhaltsverzeichnis; jede Datei bleibt ein Ausschnitt der ZIP (auch ZIP64)
+async function zipLesenBlobs(blob) {
+  const ende = Math.max(0, blob.size - 65557 - 20);
+  const rest = new Uint8Array(await blob.slice(ende).arrayBuffer()), dr = new DataView(rest.buffer);
+  let e = rest.length - 22;
+  while (e >= 0 && dr.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('Das ist keine gültige ZIP-Datei.');
+  const u64 = (dv, o) => dv.getUint32(o, true) + dv.getUint32(o + 4, true) * 2 ** 32;
+  let anzahl = dr.getUint16(e + 10, true), cdGroesse = dr.getUint32(e + 12, true), cdStart = dr.getUint32(e + 16, true);
+  if ((cdStart === 0xFFFFFFFF || anzahl === 0xFFFF || cdGroesse === 0xFFFFFFFF) && e >= 20 && dr.getUint32(e - 20, true) === 0x07064b50) {
+    const p64 = u64(dr, e - 12);
+    const e64 = new DataView(await blob.slice(p64, p64 + 56).arrayBuffer());
+    if (e64.getUint32(0, true) === 0x06064b50) { anzahl = u64(e64, 32); cdGroesse = u64(e64, 40); cdStart = u64(e64, 48); }
+  }
+  const cd = new Uint8Array(await blob.slice(cdStart, cdStart + cdGroesse).arrayBuffer());
+  const dv = new DataView(cd.buffer), dec = new TextDecoder(), aus = [];
+  let p = 0;
+  for (let i = 0; i < anzahl; i++) {
+    const methode = dv.getUint16(p + 10, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), kl = dv.getUint16(p + 32, true);
+    let gz = dv.getUint32(p + 20, true), ug = dv.getUint32(p + 24, true), lokal = dv.getUint32(p + 42, true);
+    const name = dec.decode(cd.subarray(p + 46, p + 46 + nl));
+    // ZIP64-Zusatzfeld: Werte in der Reihenfolge Original-, Packgröße, Position
+    for (let x = p + 46 + nl; x < p + 46 + nl + xl - 3;) {
+      const id = dv.getUint16(x, true), len = dv.getUint16(x + 2, true);
+      if (id === 1) { let o = x + 4; if (ug === 0xFFFFFFFF) { ug = u64(dv, o); o += 8; } if (gz === 0xFFFFFFFF) { gz = u64(dv, o); o += 8; } if (lokal === 0xFFFFFFFF) lokal = u64(dv, o); }
+      x += 4 + len;
+    }
+    p += 46 + nl + xl + kl;
+    if (name.endsWith('/')) continue;
+    const kopf = new DataView(await blob.slice(lokal, lokal + 30).arrayBuffer());
+    const start = lokal + 30 + kopf.getUint16(26, true) + kopf.getUint16(28, true);
+    const roh = blob.slice(start, start + gz);
+    if (methode === 0) aus.push({ name, blob: roh });
+    else if (methode === 8) aus.push({ name, blob: await new Response(roh.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob() });
+    else throw new Error('Diese ZIP-Datei verwendet ein Format, das die App nicht lesen kann.');
+  }
+  return aus;
 }
 async function zipLesen(blob) {
   const buf = new Uint8Array(await blob.arrayBuffer());
@@ -9624,13 +9786,13 @@ function teilnehmerZeile(t, k) {
   return `<li class="kampf-zeile ${t.art} ${t.seite === 'spieler' ? 'verbuendet' : ''} ${k.amZug === t.id ? 'am-zug' : ''} ${besiegt(t) ? 'besiegt' : ''} ${KS.auswahl === t.id ? 'gewaehlt' : ''}" data-zeile="${t.id}" data-flip="k:${t.id}">
     <input class="ini" type="number" data-t="${t.id}" data-feld="ini" value="${t.ini ?? ''}" placeholder="–" aria-label="Initiative von ${esc(t.name)}" title="Initiative">
     <button type="button" class="k-name" data-k="waehlen" data-t="${t.id}">${kampfBildHtml(t)}<span class="k-name-text"><b>${esc(t.name)}</b><span class="k-art">${artText} ${kzHtml(kennzifferVonQuelle(t.npc ? 'eigen:' + t.npc : t.quelle, true))}</span></span></button>
-    <span class="k-rk">${abkHtml('RK', 'de')} ${t.rk}</span>
-    <div class="k-tp ${stufe}"><span class="tp-zahl">${t.tp} / ${t.tpMax}${t.temp ? ` <span class="temp">+${t.temp}</span>` : ''}</span><span class="tp-balken"><span style="width:${Math.max(0, Math.min(100, pct))}%"></span></span></div>
+    <span class="k-rk">${wertSym('rk')}${abkHtml('RK', 'de')} ${t.rk}</span>
+    <div class="k-tp ${stufe}"><span class="tp-zahl">${wertSym('tp')}${t.tp} / ${t.tpMax}${t.temp ? ` <span class="temp">+${t.temp}</span>` : ''}</span><span class="tp-balken"><span style="width:${Math.max(0, Math.min(100, pct))}%"></span></span></div>
     <div class="k-unten">
       <span class="k-aenderung">
         <input type="number" min="0" data-betrag="${t.id}" aria-label="Betrag für ${esc(t.name)}" placeholder="0" title="Enter zieht Schaden ab, Umschalt+Enter heilt">
-        <button type="button" class="knopf-leise klein" data-k="schaden" data-t="${t.id}">Schaden</button>
-        <button type="button" class="knopf-leise klein" data-k="heilen" data-t="${t.id}">Heilen</button>
+        <button type="button" class="k-wert-knopf schaden" data-k="schaden" data-t="${t.id}" title="Schaden abziehen (Enter)" aria-label="Schaden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5 20 4l-.5 5.5L9 20l-5-5z"/><path d="m5.5 13.5 5 5M3.5 20.5l2.5-2.5"/></svg></button>
+        <button type="button" class="k-wert-knopf heilen" data-k="heilen" data-t="${t.id}" title="Heilen (Umschalt+Enter)" aria-label="Heilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M12 9.5v6M9 12.5h6"/></svg></button>
       </span>
       ${teilnehmerSfx(t).length ? `<span class="k-sfx">${sfxKnoepfeHtml({ felder: { sfx: teilnehmerSfx(t).join(', ') } })}</span>` : ''}
       ${t.zustaende.map((z, i) => zustandChip(t, z, i)).join('')}
@@ -11675,6 +11837,12 @@ const SYM = {
   stift: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
 };
 // Kleiner roter Mülleimer statt großer Löschknöpfe
+// Kleine Symbole vor RK (Schild) und TP (Herz)
+const WERT_SYM = {
+  rk: '<path d="M12 3 5 5.8v5.6c0 4.4 3 7.9 7 9.6 4-1.7 7-5.2 7-9.6V5.8z"/>',
+  tp: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+};
+const wertSym = art => `<svg class="wert-sym ${art}" viewBox="0 0 24 24" aria-hidden="true">${WERT_SYM[art]}</svg>`;
 const muellKnopf = (attr, titel = 'Löschen', kl = '') => symKnopf('weg', titel, attr, 'gefahr ' + kl);
 const symKnopf = (ic, titel, attr, kl = '') => `<button type="button" class="symbol-knopf ${kl}" ${attr} title="${esc(titel)}" aria-label="${esc(titel)}"><svg viewBox="0 0 24 24" aria-hidden="true">${SYM[ic]}</svg></button>`;
 function detailSymboleHtml(a) {
@@ -13958,7 +14126,7 @@ function stGruppeHtml() {
   const hpVon = h => { const t = kf.teilnehmer.find(x => x.held === h.id); return t ? t.tp : (h.tp ?? h.tpMax); };
   return `      ${helden().length || tiere().length ? helden().map(h => `<div data-kachel="${h.id}" class="sg-held ${h.bild ? 'mit-bild' : ''} ${heldTot(h) ? 'tot' : ''}">${h.bild ? `<img class="sg-bild" data-bild="${esc(h.bild)}" alt="">` : ''}<div class="sg-inhalt">
         <div class="sg-kopf"><button type="button" class="link-knopf sg-name" data-held-zeigen="${h.id}" title="Fähigkeiten von ${esc(h.name || 'diesem Charakter')}"><b>${esc(h.name || 'ohne Namen')}</b></button>${heldTot(h) ? '' : `<button type="button" class="sg-insp ${heldInsp(h) ? 'an' : ''}" data-st="insp" data-held="${h.id}" aria-pressed="${heldInsp(h)}" title="${heldInsp(h) ? 'Hat Heldische Inspiration (Klick: eingesetzt)' : 'Heldische Inspiration geben'}" aria-label="Heldische Inspiration">${heldInsp(h) ? '★' : '☆'}</button>`}${heldTot(h) ? '<span class="sg-tot" title="Erschöpfung 6: tot. Senkst du die Erschöpfung (etwa nach einer Wiederbelebung), lebt der Charakter wieder.">† Tot</span>' : ''}${h.sfx ? `<span class="sg-sfx">${sfxKnoepfeHtml({ felder: { sfx: h.sfx } })}</span>` : ''}
-          <span class="sg-werte"><span title="Rüstungsklasse">RK ${h.rk ?? '–'}</span><span title="Trefferpunkte">TP ${hpVon(h)}/${h.tpMax ?? '–'}</span><span title="Passive Wahrnehmung">PW ${h.pw ?? '–'}</span>${vorraeteKurz(h)}</span></div>
+          <span class="sg-werte"><span title="Rüstungsklasse">${wertSym('rk')}RK ${h.rk ?? '–'}</span><span title="Trefferpunkte">${wertSym('tp')}TP ${hpVon(h)}/${h.tpMax ?? '–'}</span><span title="Passive Wahrnehmung">PW ${h.pw ?? '–'}</span>${vorraeteKurz(h)}</span></div>
         ${heldEpZeile(h)}
         ${plaetzeHtml(h, true)}
         ${h.klasse || h.spezies || h.hintergrund ? `<div class="sg-herkunft hinweis">${esc([heldKlasseText(h), h.spezies, h.hintergrund].filter(Boolean).join(' · '))}</div>` : ''}
@@ -14054,7 +14222,7 @@ function ansichtSpieltischRoh(m) {
         <h2>Kampf läuft</h2>
         <p class="st-runde">Runde ${kf.runde}${amZug ? `, am Zug: <b>${esc(amZug.name)}</b>` : ''}</p>
           <ol class="st-kampfliste">${kf.teilnehmer.map(t => `<li class="${t.id === kf.amZug ? 'am-zug' : ''} ${besiegt(t) ? 'besiegt' : ''}"><span>${esc(t.name)}</span>
-            <span class="tp-zahl">${t.tp}/${t.tpMax}</span><span class="tp-balken"><span style="width:${t.tpMax ? Math.max(0, Math.min(100, 100 * t.tp / t.tpMax)) : 0}%"></span></span></li>`).join('')}</ol>
+            ${wertSym('tp')}<span class="tp-zahl">${t.tp}/${t.tpMax}</span><span class="tp-balken"><span style="width:${t.tpMax ? Math.max(0, Math.min(100, 100 * t.tp / t.tpMax)) : 0}%"></span></span></li>`).join('')}</ol>
           <div class="knopfreihe"><button type="button" class="knopf" data-st="weiter">Nächster Zug</button><a href="#kampf" class="knopf-leise">Zum Kampf</a></div>
       </section>` : ''}
     <div class="st-tabs" role="tablist" aria-label="Bereiche des Spieltischs">${[['ort', 'Ort'], ['haupt', 'Hauptstory'], ['abenteuer', 'Abenteuer'], ['helden', 'Charaktere'], ['zeit', 'Zeit'], ['werkzeuge', 'Werkzeuge'], ['notizen', 'Notizen']].map(([w, n]) => `<button type="button" role="tab" class="st-tab ${w === 'haupt' ? 'st-tab-haupt' : ''}" id="st-tab-${w}" data-st-tab="${w}" aria-selected="${ST.tab === w}" aria-controls="st-seite-${w}">${stIcon(w)}${n}</button>`).join('')}</div>
@@ -15353,11 +15521,12 @@ async function vorlagenExportieren() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
-function zipAuswahl(importieren, beiFertig) {
+function zipAuswahl(importieren, beiFertig, stumm = false) {
   const ein = Object.assign(document.createElement('input'), { type: 'file', accept: '.zip,application/zip' });
   ein.onchange = async () => {
     if (!ein.files[0]) return;
-    try { const n = await importieren(ein.files[0]); meldung(n ? `${n} Dateien übernommen.` : 'In der ZIP-Datei war nichts Passendes.'); beiFertig?.(); }
+    meldung('Wird importiert …');
+    try { const n = await importieren(ein.files[0]); if (!n || !stumm) meldung(n ? `${n} Dateien übernommen.` : 'In der ZIP-Datei war nichts Passendes.'); beiFertig?.(); }
     catch (e) { meldung(fehlerText(e), 'fehler'); }
   };
   ein.click();
@@ -16439,6 +16608,9 @@ async function srdPaketImportieren(datei) {
   await Promise.all([dbLaden(true), regelnLaden()]);
   return n;
 }
+function srdFertigMeldung() {
+  frage({ titel: 'Regelwerk importiert', text: `Fertig: ${R.eintraege.filter(e => e.art === 'regel').length} Regeln, ${R.eintraege.filter(e => e.art === 'zauber').length} Zauber und ${R.eintraege.filter(e => e.art === 'monster').length} Monster sind jetzt da.`, knoepfe: [{ wert: 'ok', text: 'OK', art: 'knopf' }], nurOk: true });
+}
 function srdEinstellungenHtml() {
   const zaehl = art => DB.dateien.filter(d => d.art === art);
   return `<section class="abschnitt">
@@ -16838,7 +17010,7 @@ function chBogenHtml() {
     ${zeile('Klasse', k ? `${k.name}, ${CH.stufe}. Stufe` : '', 1)}${zeile('Hintergrund', CH.hintergrund, 2)}${zeile('Spezies', s ? anzeigeName(s) : '', 2)}
     ${zeile('Sprachen', ['Gemeinsprache', ...CH.sprachen.filter(Boolean)].join(', '), 2)}${zeile('Gesinnung', CH.gesinnung, 4)}
     <div class="ch-werte">${ATTR.map(([a, , kurz]) => `<div><span>${kurz}</span><b>${r.w[a] || '–'}</b><small>${r.w[a] ? vz(modVon(r.w[a])) : ''}</small></div>`).join('')}</div>
-    <div class="ch-werte klein"><div><span>TP</span><b>${r.tp ?? '–'}</b></div><div><span>RK</span><b>${r.rk}</b></div><div><span>Init</span><b>${vz(r.init)}</b></div><div><span>PW</span><b>${r.pw}</b></div><div><span>ÜB</span><b>${vz(r.ub)}</b></div></div>
+    <div class="ch-werte klein"><div><span>${wertSym('tp')}TP</span><b>${r.tp ?? '–'}</b></div><div><span>${wertSym('rk')}RK</span><b>${r.rk}</b></div><div><span>Init</span><b>${vz(r.init)}</b></div><div><span>PW</span><b>${r.pw}</b></div><div><span>ÜB</span><b>${vz(r.ub)}</b></div></div>
     ${chMerkmaleHtml(k, s)}
   </aside>`;
 }
@@ -19282,8 +19454,8 @@ function heldDetailHtml(h) {
       <div class="hc-kopf-text">
         <h2>${esc(h.name || 'Ohne Namen')}</h2>
         ${herkunft ? `<p class="hinweis">${esc(herkunft)}</p>` : ''}
-        <p class="hc-werte">${werte.map(x => `<span>${esc(x)}</span>`).join('')}
-          <label class="hc-tp">TP <input type="number" data-hc-f="tp" value="${esc(heldTp(h) ?? '')}" aria-label="Aktuelle Trefferpunkte"> / ${esc(h.tpMax ?? '–')}</label></p>
+        <p class="hc-werte">${werte.map(x => `<span>${/^RK /.test(x) ? wertSym('rk') : ''}${esc(x)}</span>`).join('')}
+          <label class="hc-tp">${wertSym('tp')}TP <input type="number" data-hc-f="tp" value="${esc(heldTp(h) ?? '')}" aria-label="Aktuelle Trefferpunkte"> / ${esc(h.tpMax ?? '–')}</label></p>
         <label class="feld hc-spieler"><span>Spieler</span><input type="text" data-hc-f="spieler" value="${esc(h.spieler || '')}" placeholder="Wer spielt den Charakter?"></label>
       </div>
       <div class="hc-kopf-knoepfe">
