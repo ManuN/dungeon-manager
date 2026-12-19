@@ -3137,6 +3137,54 @@ button.k-wz { font: inherit; border: 0; background: none; }
 .sz-kapitel { margin: 1rem 0 .3rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--haupt); }
 .hl-zeile { display: flex; gap: .4rem; align-items: center; margin: .25rem 0; }
 .hl-zeile input[type=text] { flex: 1; }
+/* ---------- 1.22: Symbolknopf mit Akzent, Hauptstory-Reiter ---------- */
+.symbol-knopf.primaer { background: var(--akzent); border-color: transparent; color: #fff; }
+.symbol-knopf.primaer:hover { filter: brightness(1.08); }
+.st-tab-haupt[aria-selected="true"] { color: var(--haupt) !important; }
+.st-tab-haupt[aria-selected="true"]::after, .st-tab-haupt[aria-selected="true"] { border-bottom-color: var(--haupt) !important; }
+.st-haupt-reiter { border-top: 4px solid var(--haupt); background: color-mix(in srgb, var(--haupt) 5%, var(--flaeche)); }
+.st-haupt-titel { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; }
+.st-haupt-titel h2 { margin: 0; }
+.st-haupt-spalten { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: .5rem 1.6rem; }
+@media (max-width: 900px) { .st-haupt-spalten { grid-template-columns: minmax(0, 1fr); } }
+.st-kapitel { list-style: none; margin: .8rem 0 .2rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--haupt); }
+.st-haupt-kurz { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: color-mix(in srgb, var(--haupt) 10%, var(--flaeche)); border: 1px solid color-mix(in srgb, var(--haupt) 40%, transparent); border-radius: var(--radius, 10px); padding: .45rem .7rem; margin: 0 0 .7rem; }
+.st-haupt-kurz .hinweis { flex-basis: 100%; }
+/* ---------- Werkzeuge kompakter ---------- */
+.wz-raster { gap: .7rem !important; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)) !important; }
+.wz-raster > .st-karte { padding: .7rem .85rem .8rem; }
+.wz-raster > .st-karte > h2 { font-size: 1rem; margin: 0 0 .45rem; }
+.wz-raster .knopfreihe { gap: .35rem; margin: .35rem 0; align-items: center; }
+.wz-raster select { max-width: 100%; }
+.wz-raster .npc-wahl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+.st-haupt-reiter .haupt-liste p.hinweis { display: none; }
+@media (pointer: coarse) and (max-width: 900px) { :root:not(.touch-aus) .st-tabs .st-tab { font-size: .82rem; padding-left: .45rem; padding-right: .45rem; } }
+.ng-g .knopf-leise { min-width: 2.6rem; font-size: 1.05rem; }
+/* ---------- Tablet: Spieltisch schlanker ---------- */
+@media (pointer: coarse) {
+  :root:not(.touch-aus) .wz-raster select, :root:not(.touch-aus) .wz-raster .knopf, :root:not(.touch-aus) .wz-raster .knopf-leise { min-height: 36px; padding-top: .2rem; padding-bottom: .2rem; font-size: .88rem; }
+  :root:not(.touch-aus) .wz-raster .symbol-knopf { width: 2.4rem; height: 2.4rem; }
+  /* Charakterkarten: nur Name, Werte, Stufe, Zustände */
+  :root:not(.touch-aus) .st-gruppe > .sg-held { flex: 1 1 9.5rem; max-width: 13.5rem; padding: .35rem .5rem .4rem; }
+  :root:not(.touch-aus) .st-gruppe > .sg-held .sg-herkunft, :root:not(.touch-aus) .st-gruppe > .sg-held .sg-abgeleitet { display: none; }
+  :root:not(.touch-aus) .st-gruppe > .sg-held .sg-werte { flex-wrap: wrap; }
+  :root:not(.touch-aus) .st-gruppe > .sg-held .sg-stufe .sg-epbalken { width: 2.5rem; }
+  :root:not(.touch-aus) .st-gruppe .sg-knoepfe { gap: .3rem; }
+  :root:not(.touch-aus) .st-gruppe .sg-knoepfe .knopf-leise { min-height: 34px; padding: .15rem .55rem; font-size: .8rem; }
+  /* Tischleiste */
+  :root:not(.touch-aus) .tischleiste { gap: .35rem .5rem; padding: .35rem .5rem; }
+  :root:not(.touch-aus) .tischleiste .knopf-leise.klein, :root:not(.touch-aus) .tischleiste .knopf.klein { min-height: 32px; padding: .1rem .55rem; font-size: .8rem; }
+  :root:not(.touch-aus) .tischleiste select { min-height: 32px; padding-top: .1rem; padding-bottom: .1rem; font-size: .82rem; }
+  :root:not(.touch-aus) .tischleiste .tl-uhr { font-size: 1.15rem; }
+  :root:not(.touch-aus) .tischleiste .tl-sonne { width: 3.2rem; height: 1.7rem; }
+  :root:not(.touch-aus) .tischleiste .tl-timer-eintrag { padding: .15rem .45rem; font-size: .75rem; }
+  :root:not(.touch-aus) .tischleiste .icon-knopf, :root:not(.touch-aus) .tischleiste .klang-leiste button { min-height: 32px; min-width: 32px; }
+}
+/* Tablet hochkant: Tischleiste nicht über den Inhalt legen */
+@media (pointer: coarse) and (max-width: 900px) {
+  :root:not(.touch-aus) .tischleiste { position: static !important; }
+}
 </style>
 </head>
 <body>
@@ -3817,7 +3865,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* ============================================================
    Konstanten
    ============================================================ */
-const VERSION = '1.21.0';
+const VERSION = '1.22.1';
 const FORMAT_WELT = 'dm-werkzeug-welt';
 const FORMAT_KAMPAGNE = 'dm-werkzeug-kampagne';
 const FORMAT_EXPORT = 'dm-werkzeug-welt-export';
@@ -6124,12 +6172,13 @@ async function kampagneUmbenennen(id) {
   const name = await eingabe({ titel: 'Kampagne umbenennen', label: 'Neuer Name', wert: eintrag?.name || '' });
   if (!name) return;
   if (id === S.kampagne?.daten.id) {
-    S.kampagne.daten.name = name;
+    S.kampagne.daten.name = name; kampagneListen();   // auch der Titel der Hauptstory
     await S.kampagne.speichern();
   } else {
     const pfad = pfadKampagne(wid(), id);
     const d = kampagneMigrieren(JSON.parse(await S.speicher.lesen(pfad)));
     d.name = name;
+    for (const a of d.abenteuer || []) if (a.haupt) a.titel = name;
     d.geaendert = new Date().toISOString();
     await S.speicher.sichern(pfad);
     await S.speicher.schreiben(pfad, json(d));
@@ -11616,6 +11665,9 @@ const SYM = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   chronik: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 12.5v5M9.5 15h5"/>',
   vollbild: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  wuerfel: '<rect x="4" y="4" width="16" height="16" rx="3.2"/><circle cx="8.6" cy="8.6" r=".5"/><circle cx="15.4" cy="15.4" r=".5"/><circle cx="12" cy="12" r=".5"/><circle cx="15.4" cy="8.6" r=".5"/><circle cx="8.6" cy="15.4" r=".5"/>',
+  protokoll: '<path d="M7 3.5h8l3.5 3.5v13.5H7z"/><path d="M15 3.5V7h3.5M9.8 11h5.7M9.8 14.3h5.7M9.8 17.6h3.2"/>',
+  haupt: '<path d="M6 21V4"/><path d="M6 4.5h11.5l-2.5 4 2.5 4H6"/>',
   stift: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
 };
 // Kleiner roter Mülleimer statt großer Löschknöpfe
@@ -12410,7 +12462,7 @@ function kampagneListen() {
   k.abenteuer ||= []; k.sitzungen ||= []; k.faeden ||= [];
   // Es gibt höchstens eine Hauptstory (z. B. nach Zurückholen aus dem Papierkorb): weitere werden normale Abenteuer
   let gesehen = false;
-  for (const a of k.abenteuer) if (a.haupt) { if (gesehen) delete a.haupt; else { gesehen = true; a.hinweise ||= []; a.eskalation ||= []; } }
+  for (const a of k.abenteuer) if (a.haupt) { if (gesehen) delete a.haupt; else { gesehen = true; a.hinweise ||= []; a.eskalation ||= []; a.titel = k.name || 'Hauptstory'; } }   // Hauptstory heißt wie die Kampagne
   return k;
 }
 /* ---------- Hauptstory: der rote Faden der Kampagne, ein besonderes Abenteuer ---------- */
@@ -12534,7 +12586,7 @@ function abenteuerFormular(a) {
   return `<div class="ab-spalten">
   <div class="formular abenteuer-form ab-info">
     <div class="knopfreihe"><button type="button" class="knopf" data-a="a-fertig">Fertig</button></div>
-    <label class="feld"><span>Titel</span><input type="text" data-af="titel" value="${esc(a.titel)}" placeholder="${a.haupt ? 'z. B. Der Fluch von Rabenhorst' : 'z. B. Feuer im Hafen'}"></label>
+    ${a.haupt ? '<p class="hinweis">Die Hauptstory heißt wie die Kampagne. Umbenennen kannst du sie unter Einstellungen → Kampagnen.</p>' : `<label class="feld"><span>Titel</span><input type="text" data-af="titel" value="${esc(a.titel)}" placeholder="z. B. Feuer im Hafen"></label>`}
     <div class="feld"><span>Status</span><div class="segment" role="radiogroup">${ABENTEUER_STATUS.map(([w, t]) =>
       `<label class="ab-seg ${w}"><input type="radio" name="a-status" data-af="status" value="${w}" ${a.status === w ? 'checked' : ''}>${t}</label>`).join('')}</div></div>
     ${a.haupt ? HAUPT_FELDER.map(([f, t, z, ph]) => `<label class="feld"><span>${esc(t)}</span><textarea rows="${z}" data-af="${f}" placeholder="${esc(ph)}">${esc(a[f] || '')}</textarea></label>`).join('')
@@ -12665,7 +12717,7 @@ function ansichtAbenteuerRoh(m) {
     if (d.af === 'status' && a) { abenteuerStatusSetzen(a, t.value); S.kampagne.aendern(); ansichtAbenteuer(m); return; }   // Liste neu sortieren (gleitet)
     else if (t.matches('[data-a-zur-haupt]')) {
       const x = k.abenteuer.find(y => y.id === t.value); if (!x) return;
-      x.haupt = true; x.hinweise ||= []; x.eskalation ||= [];
+      x.haupt = true; x.hinweise ||= []; x.eskalation ||= []; x.titel = k.name || 'Hauptstory';
       k.abenteuer = [x, ...k.abenteuer.filter(y => y !== x)];
       AS.auswahl = { typ: 'abenteuer', id: x.id }; S.kampagne.aendern(); ansichtAbenteuer(m); return;
     }
@@ -12734,7 +12786,7 @@ function ansichtAbenteuerRoh(m) {
       case 'ab-filter': AS.filter = b.dataset.f || ''; einst.set('abenteuerFilter', AS.filter); ansichtAbenteuer(m); return;
       case 'haupt-neu': {
         if (hauptstory()) break;
-        const neu = { id: uid(), haupt: true, titel: '', status: 'laufend', aufhaenger: '', zusammenfassung: '', belohnung: '', geheim: '', stand: '', gegenspieler: '', bezug: '', themen: '', enden: '', hinweise: [], eskalation: [], szenen: [], eintraege: [] };
+        const neu = { id: uid(), haupt: true, titel: k.name || 'Hauptstory', status: 'laufend', aufhaenger: '', zusammenfassung: '', belohnung: '', geheim: '', stand: '', gegenspieler: '', bezug: '', themen: '', enden: '', hinweise: [], eskalation: [], szenen: [], eintraege: [] };
         k.abenteuer.unshift(neu);
         AS.auswahl = { typ: 'abenteuer', id: neu.id }; AS.bearbeiten = neu.id;
         break;
@@ -13956,7 +14008,7 @@ function ansichtSpieltischRoh(m) {
   const szHier = sz => { const o = ort && sz.ort ? ortVon(sz.ort) : null; return !!o && ortPfad(o).some(p => p.id === ort.id); };
   const hs = hauptstory(), hsZeigen = hs && hs.status !== 'abgeschlossen' ? hs : null;
   // Hauptstory immer zuerst (solange nicht abgeschlossen), danach laufende Abenteuer, die mit Szenen hier vorn
-  const laufend = [...(hsZeigen ? [hsZeigen] : []), ...nebenAbenteuer(k).filter(a => a.status === 'laufend').map((a, i) => ({ a, i, hier: a.szenen.some(szHier) }))
+  const laufend = [...nebenAbenteuer(k).filter(a => a.status === 'laufend').map((a, i) => ({ a, i, hier: a.szenen.some(szHier) }))
     .sort((x, y) => (y.hier - x.hier) || (x.i - y.i)).map(x => x.a)];
   const amZug = kf.teilnehmer.find(t => t.id === kf.amZug);
   const hpVon = h => { const t = kf.teilnehmer.find(x => x.held === h.id); return t ? t.tp : (h.tp ?? h.tpMax); };
@@ -14001,7 +14053,7 @@ function ansichtSpieltischRoh(m) {
             <span class="tp-zahl">${t.tp}/${t.tpMax}</span><span class="tp-balken"><span style="width:${t.tpMax ? Math.max(0, Math.min(100, 100 * t.tp / t.tpMax)) : 0}%"></span></span></li>`).join('')}</ol>
           <div class="knopfreihe"><button type="button" class="knopf" data-st="weiter">Nächster Zug</button><a href="#kampf" class="knopf-leise">Zum Kampf</a></div>
       </section>` : ''}
-    <div class="st-tabs" role="tablist" aria-label="Bereiche des Spieltischs">${[['ort', 'Ort'], ['abenteuer', 'Abenteuer'], ['helden', 'Charaktere'], ['zeit', 'Zeit'], ['werkzeuge', 'Werkzeuge'], ['notizen', 'Notizen']].map(([w, n]) => `<button type="button" role="tab" class="st-tab" id="st-tab-${w}" data-st-tab="${w}" aria-selected="${ST.tab === w}" aria-controls="st-seite-${w}">${stIcon(w)}${n}</button>`).join('')}</div>
+    <div class="st-tabs" role="tablist" aria-label="Bereiche des Spieltischs">${[['ort', 'Ort'], ['haupt', 'Hauptstory'], ['abenteuer', 'Abenteuer'], ['helden', 'Charaktere'], ['zeit', 'Zeit'], ['werkzeuge', 'Werkzeuge'], ['notizen', 'Notizen']].map(([w, n]) => `<button type="button" role="tab" class="st-tab ${w === 'haupt' ? 'st-tab-haupt' : ''}" id="st-tab-${w}" data-st-tab="${w}" aria-selected="${ST.tab === w}" aria-controls="st-seite-${w}">${stIcon(w)}${n}</button>`).join('')}</div>
     <div class="st-tabseite" ${ST.hoehe.h ? `style="min-height:${ST.hoehe.h}px"` : ''} role="tabpanel" id="st-seite-ort" aria-labelledby="st-tab-ort" ${ST.tab === 'ort' ? '' : 'hidden'}>
       <div class="st-spalten"><div class="st-haupt">
       <section class="st-karte st-ortkarte ${bildVon(ort) ? 'mit-bild' : ''}">
@@ -14047,9 +14099,13 @@ function ansichtSpieltischRoh(m) {
       ${vorOrtHtml(ort)}
       </div></div>
     </div>
+    <div class="st-tabseite" ${ST.hoehe.h ? `style="min-height:${ST.hoehe.h}px"` : ''} role="tabpanel" id="st-seite-haupt" aria-labelledby="st-tab-haupt" ${ST.tab === 'haupt' ? '' : 'hidden'}>
+      ${stHauptReiterHtml(hs, k, szHier)}
+    </div>
     <div class="st-tabseite" ${ST.hoehe.h ? `style="min-height:${ST.hoehe.h}px"` : ''} role="tabpanel" id="st-seite-abenteuer" aria-labelledby="st-tab-abenteuer" ${ST.tab === 'abenteuer' ? '' : 'hidden'}>
       <section class="st-karte st-abenteuer">
         <h2>Abenteuer</h2>
+        ${hsZeigen ? `<button type="button" class="st-haupt-kurz" data-st-tab="haupt"><span class="ab-haupt-marke">Hauptstory</span> <b>${esc(hsZeigen.titel || 'Ohne Titel')}</b>${hsZeigen.stand?.trim() ? `<span class="hinweis">${esc(hsZeigen.stand.trim().split('\n')[0].slice(0, 140))}</span>` : ''}</button>` : ''}
         ${laufend.length > 1 ? '<div class="knopfreihe st-ab-alle"><button type="button" class="link-knopf" data-st-ab-alle="zu">Alle zuklappen</button><button type="button" class="link-knopf" data-st-ab-alle="auf">Alle aufklappen</button></div>' : ''}
         ${laufend.length ? laufend.map(a => `<details class="st-abenteuer-block laufend ${a.haupt ? 'haupt' : ''}" data-ab-block="${a.id}" data-flip="stb:${a.id}" ${AB_ZU.has(a.id) ? '' : 'open'}>
           <summary>${a.haupt ? '<span class="ab-haupt-marke">Hauptstory</span>' : ''}<b>${esc(a.titel || 'Ohne Titel')}</b>${a.szenen.some(szHier) ? `<span class="ab-status hier" title="Szenen an ${esc(anzeigeName(ort))}">hier</span>` : ''} <span class="hinweis">${a.szenen.filter(x => x.erledigt).length} von ${a.szenen.length} Szenen erledigt</span>
@@ -16288,7 +16344,7 @@ function vorraeteEingabe(t) {
 }
 
 const ST_ICONS = {
-  ort: ICONS.orte, abenteuer: ICONS.abenteuer, helden: ICONS.verwaltung, zeit: ICONS.zeit,
+  ort: ICONS.orte, haupt: '<path d="M6 21V4"/><path d="M6 4.5h11.5l-2.5 4 2.5 4H6"/>', abenteuer: ICONS.abenteuer, helden: ICONS.verwaltung, zeit: ICONS.zeit,
   werkzeuge: '<path d="M14.6 6.4a4 4 0 0 0-5.3 5.3L3.8 17.2a1.6 1.6 0 0 0 2.3 2.3l5.5-5.5a4 4 0 0 0 5.3-5.3l-2.4 2.4-2.2-.6-.6-2.2z"/>',
   notizen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
   kasse: '<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 10v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4M5 14v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/>',
@@ -18775,8 +18831,8 @@ function fallenKachelHtml() {
       <dt>Wirkung</dt><dd>${w ? `<b>${esc(falleWerteText(f, w))}</b>` : '<span class="hinweis">Für diese Stufen ist die Falle nicht gedacht.</span>'}</dd></dl>
     <p class="fs-text">${esc(f.text)}</p>
     <details class="fs-entdecken"><summary>Entdecken und entschärfen</summary><p>${esc(f.entdecken)}</p></details>
-    <div class="knopfreihe">${w?.s ? `<button type="button" class="knopf klein" data-fs-ausloesen>Auslösen: Schaden verteilen …</button>` : ''}
-      <button type="button" class="knopf-leise klein" data-fs-protokoll>Ins Protokoll</button></div>`;
+    <div class="knopfreihe">${w?.s ? `<button type="button" class="knopf klein" data-fs-ausloesen>Auslösen …</button>` : ''}
+      ${symKnopf('protokoll', 'Ins Protokoll', 'data-fs-protokoll')}</div>`;
 }
 function falleAusloesen() {
   const f = FALLEN.find(x => x.id === FS.falle), w = f?.stufen[FS.bereich]; if (!w?.s) return;
@@ -18804,8 +18860,8 @@ function geschehenKachelHtml() {
   const g = ST.geschehen?.ort === ort.id ? ST.geschehen : null;
   return `<p class="hinweis">Am Ort <b>${esc(anzeigeName(ort))}</b>, passend zu Ortsart, Tageszeit, Wetter und den Leuten dort.</p>
     ${g ? `<p class="st-geschehen-text">${mitLinks(esc(g.text))}</p>` : ''}
-    <div class="knopfreihe"><button type="button" class="knopf klein" data-wz-geschehen>${g ? 'Noch eine Szene' : 'Szene erzeugen'}</button>
-      ${g ? '<button type="button" class="knopf-leise klein" data-wz-geschehen-notiz>Ins Protokoll</button>' : ''}</div>`;
+    <div class="knopfreihe">${symKnopf('wuerfel', g ? 'Noch eine Szene' : 'Szene erzeugen', 'data-wz-geschehen', 'primaer')}
+      ${g ? symKnopf('protokoll', 'Ins Protokoll', 'data-wz-geschehen-notiz') : ''}</div>`;
 }
 document.addEventListener('click', ev => {
   if (ev.target.closest?.('[data-wz-geschehen]')) {
@@ -19759,6 +19815,27 @@ document.addEventListener('click', ev => {
 
 /* ---------- Spieltisch: Szenen ausklappen, abhaken, Ort wechseln, Kampf starten ---------- */
 // Hauptstory am Spieltisch: aktueller Stand, offene Hinweise, nächster Schritt des Gegenspielers
+function stHauptReiterHtml(a, k, szHier) {
+  if (!a) return `<section class="st-karte st-haupt-reiter"><h2>Hauptstory</h2><p class="hinweis">Noch keine Hauptstory: der rote Faden der Kampagne mit Szenen, Gegenspieler, Hinweisen und dem aktuellen Stand.</p>
+    <a href="#abenteuer" class="knopf klein" data-ab-zur-haupt>Hauptstory anlegen</a></section>`;
+  const block = (t, x) => x?.trim() ? `<section class="ab-lesen-block"><h3>${esc(t)}</h3>${absaetzeAus(x).map(p => `<p>${mitLinks(esc(p))}</p>`).join('')}</section>` : '';
+  const offen = a.szenen.filter(x => !x.erledigt), fertig = a.szenen.filter(x => x.erledigt);
+  let kap = null;
+  const szenen = [...offen, ...fertig].map(x => {
+    const k2 = (x.kapitel || '').trim(), kopf = k2 && k2 !== kap ? `<li class="st-kapitel">${esc(k2)}</li>` : '';
+    kap = k2 || kap; return kopf + stSzeneHtml(a, x, k, szHier(x));
+  }).join('');
+  return `<section class="st-karte st-haupt-reiter">
+    <div class="st-haupt-titel"><span class="ab-haupt-marke">Hauptstory</span><h2>${esc(a.titel || 'Ohne Titel')}</h2>
+      <span class="hinweis">${fertig.length} von ${a.szenen.length} Szenen${a.status === 'abgeschlossen' ? ' · abgeschlossen' : ''}</span>
+      ${symKnopf('stift', 'Hauptstory bearbeiten', `data-st="abenteuer" data-id="${a.id}"`, 'klein')}</div>
+    ${a.stand?.trim() ? `<div class="st-haupt-stand">${absaetzeAus(a.stand).map(p => `<p>${mitLinks(esc(p))}</p>`).join('')}</div>` : ''}
+    <div class="st-haupt-listen">${HAUPT_LISTEN.map(([f, t, w, h]) => hauptListeLesenHtml(a, f, t, w, h)).join('')}</div>
+    <div class="st-haupt-spalten">
+      <div>${a.szenen.length ? `<h3 class="st-unter">Szenen</h3><ul class="st-szenen">${szenen}</ul>` : '<p class="hinweis">Noch keine Szenen.</p>'}</div>
+      <div>${block('Gegenspieler und seine Pläne', a.gegenspieler)}${block('Was die Charaktere damit zu tun haben', a.bezug)}${block('Worum es geht', a.zusammenfassung)}${block('Mögliche Enden', a.enden)}${geheimHtml(a.geheim)}</div>
+    </div></section>`;
+}
 function stHauptHtml(a) {
   const stand = a.stand?.trim() ? `<div class="st-haupt-stand">${absaetzeAus(a.stand).map(p => `<p>${mitLinks(esc(p))}</p>`).join('')}</div>` : '';
   return `<div class="st-haupt-info">${stand}<div class="st-haupt-listen">${HAUPT_LISTEN.map(([f, t, w, h]) => hauptListeLesenHtml(a, f, f === 'eskalation' ? 'Nächster Schritt des Gegenspielers' : 'Noch aufzudecken', w, h, true)).join('')}</div></div>`;
@@ -19831,7 +19908,7 @@ async function schnellNotiz() {
   meldung(`Notiert in: ${ziel}.`);
   const f = $(sitzung ? '#st-protokoll' : '#notizen'); if (f) f.value = sitzung ? sitzung.protokoll : k.notizen;
 }
-const ST_TASTEN = [['1 bis 6', 'Reiter: Ort, Abenteuer, Charaktere, Zeit, Werkzeuge, Notizen'], ['O', 'Ort wählen'], ['N', 'Schnellnotiz'], ['/', 'Nachschlagen (Regeln, Zustände, Monster, Zauber)'], ['K', 'Zum Kampf'], ['Strg+K', 'Suchen und anlegen'], ['Strg+Z / Strg+Y', 'Rückgängig / Wiederherstellen (überall außer in Textfeldern)'], ['Alt+← / Alt+→', 'Zurück und vor'], ['?', 'Diese Übersicht']];
+const ST_TASTEN = [['1 bis 7', 'Reiter: Ort, Hauptstory, Abenteuer, Charaktere, Zeit, Werkzeuge, Notizen'], ['O', 'Ort wählen'], ['N', 'Schnellnotiz'], ['/', 'Nachschlagen (Regeln, Zustände, Monster, Zauber)'], ['K', 'Zum Kampf'], ['Strg+K', 'Suchen und anlegen'], ['Strg+Z / Strg+Y', 'Rückgängig / Wiederherstellen (überall außer in Textfeldern)'], ['Alt+← / Alt+→', 'Zurück und vor'], ['?', 'Diese Übersicht']];
 const ST_TASTEN_KAMPF = [['N', 'Nächster Zug'], ['Z', 'Einen Zug zurück']];
 function tastenHilfe() {
   modal(`<h2 id="modal-titel">Tastenkürzel</h2>
@@ -19848,7 +19925,7 @@ document.addEventListener('keydown', ev => {
   // Ansicht aus dem Router: beim Start ohne #… ist der Spieltisch offen, obwohl die Adresse leer ist
   if (VERLAUF.ansicht !== 'start' || !S.kampagne || ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   if (ev.target.closest?.('input, textarea, select, [contenteditable]') || $('.modal') || $('#soundboard')) return;
-  const tabs = ['ort', 'abenteuer', 'helden', 'zeit', 'werkzeuge', 'notizen'], i = Number(ev.key) - 1, t = ev.key.toLowerCase();
+  const tabs = ['ort', 'haupt', 'abenteuer', 'helden', 'zeit', 'werkzeuge', 'notizen'], i = Number(ev.key) - 1, t = ev.key.toLowerCase();
   if (i >= 0 && i < tabs.length) { ev.preventDefault(); $(`[data-st-tab="${tabs[i]}"]`)?.click(); }
   else if (t === 'o') { ev.preventDefault(); if ($('[data-st-tab="ort"]')?.getAttribute('aria-selected') !== 'true') $('[data-st-tab="ort"]')?.click(); setTimeout(() => { const f = $('.st-ortwahl input'); f?.focus(); f?.select?.(); }, 30); }
   else if (t === 'n') { ev.preventDefault(); schnellNotiz(); }
@@ -20219,13 +20296,14 @@ function npcGenHtml() {
   const neu = (k, label) => `<button type="button" class="icon-knopf npc-neu" data-wz-npc-teil="${k}" title="${label} neu würfeln" aria-label="${label} neu würfeln">↻</button>`;
   const n = WZ.npc, z = (k, label) => n[k] ? `<dt>${neu(k, label)}${label}</dt><dd>${esc(n[k])}</dd>` : '';
   const voelker = [...new Set(npcVoelker())];
-  return `<div class="knopfreihe npc-wahl"><label class="feld"><span>Spezies</span><select data-wz-npc-volk>${auswahlOptionen([['', 'Zufällig'], ...voelker.map(v => [v, v])], WZ.npcVolk || '')}</select></label>
-      <label class="feld"><span>Geschlecht</span><select data-wz-npc-g>${auswahlOptionen([['', 'Zufällig'], ['m', 'männlich'], ['w', 'weiblich'], ['d', 'divers']], WZ.npcG || '')}</select></label></div>
+  return `<div class="knopfreihe npc-wahl"><select data-wz-npc-volk aria-label="Spezies" title="Spezies (ohne Wahl zufällig)">${auswahlOptionen([['', 'Spezies'], ...voelker.map(v => [v, v])], WZ.npcVolk || '')}</select>
+      <select data-wz-npc-g aria-label="Geschlecht" title="Geschlecht (ohne Wahl zufällig)">${auswahlOptionen([['', 'Geschlecht'], ['m', 'männlich'], ['w', 'weiblich'], ['d', 'divers']], WZ.npcG || '')}</select>
+      ${symKnopf('wuerfel', 'Neuer NPC', 'data-wz-npc', 'primaer')}</div>
     ${n ? `<div class="wz-ergebnis"><h3 class="npc-kopf">${neu('name', 'Name')}${esc(n.name)}</h3><p class="hinweis npc-kopf">${neu('rolle', 'Beruf')}${esc(n.rolle)}</p>
       <dl class="felder kompakt npc-merkmale"><dt><span class="npc-neu-platz"></span>Spezies</dt><dd>${esc(n.volk)}</dd>${n.geschlecht ? `<dt><span class="npc-neu-platz"></span>Geschlecht</dt><dd>${esc(n.geschlecht)}</dd>` : ''}${z('alter', 'Alter')}${z('aussehen', 'Aussehen')}${z('stimme', 'Stimme')}${z('spruch', 'Redensart')}${z('eigenart', 'Eigenart')}</dl>
       <dl class="felder kompakt npc-merkmale npc-zweiter">${z('haltung', 'Haltung')}${z('besitz', 'Trägt bei sich')}${z('motiv', 'Motiv')}${z('geheimnis', 'Geheimnis')}</dl></div>`
     : ''}
-    <div class="knopfreihe"><button type="button" class="knopf-leise klein" data-wz-npc>Neuer NPC</button>
+    <div class="knopfreihe">
       ${!n && WZ.npcNeu && W().eintraege.some(x => x.id === WZ.npcNeu.id) ? `<button type="button" class="knopf klein" data-wz-npc-zeige>Zu ${esc(WZ.npcNeu.name)} im Kompendium</button>` : ''}
       ${n ? `<button type="button" class="knopf klein" data-wz-npc-anlegen>Ins Kompendium${S.kampagne?.daten.aktuellerOrt && ortVon(S.kampagne.daten.aktuellerOrt) ? `, wohnt in ${esc(anzeigeName(ortVon(S.kampagne.daten.aktuellerOrt)))}` : ''}</button>` : ''}</div>`;
 }
@@ -20272,9 +20350,9 @@ function lootHtml() {
     <button type="button" class="icon-knopf" data-wz-loot-weg="${i}" aria-label="Entfernen">×</button></li>`;
   return `<div class="segment" role="radiogroup" aria-label="Art">${[['schatz', 'Schatz und Loot'], ['haendler', 'Händler']].map(([w, t]) => `<label><input type="radio" name="wz-modus" value="${w}" ${L.modus === w ? 'checked' : ''}>${t}</label>`).join('')}</div>
     <div class="knopfreihe">${L.modus === 'schatz'
-      ? `<select data-wz-loot="stufe" aria-label="Stufe der Gruppe">${auswahlOptionen(LOOT_STUFEN, L.stufe)}</select><select data-wz-loot="groesse" aria-label="Umfang">${auswahlOptionen([['klein', 'Kleiner Fund (Taschen, Versteck)'], ['gross', 'Großer Hort']], L.groesse)}</select>`
+      ? `<select data-wz-loot="stufe" aria-label="Stufe der Gruppe">${auswahlOptionen(LOOT_STUFEN, L.stufe)}</select><select data-wz-loot="groesse" aria-label="Umfang">${auswahlOptionen([['klein', 'Kleiner Fund'], ['gross', 'Großer Hort']], L.groesse)}</select>`
       : `<select data-wz-loot="sortiment" aria-label="Sortiment">${auswahlOptionen(LOOT_SORTIMENTE, L.sortiment)}</select>`}
-      <button type="button" class="knopf klein" data-wz-loot-los>Zusammenstellen</button></div>
+      ${symKnopf('wuerfel', 'Zusammenstellen', 'data-wz-loot-los', 'primaer')}</div>
     ${L.ergebnis.length ? `<ul class="wz-liste">${L.ergebnis.map(zeile).join('')}</ul>
       ${L.modus === 'schatz' ? `<div class="knopfreihe">${ort ? `<button type="button" class="knopf-leise klein" data-wz-loot-ort>In die Beute von ${esc(anzeigeName(ort))}</button>` : ''}${S.kampagne ? '<button type="button" class="knopf-leise klein" data-wz-loot-kasse>In die Gruppenkasse</button>' : ''}</div>` : ''}`
       : L.modus === 'schatz' ? '<p class="hinweis erkl">Richtwerte, keine Tabellen aus dem SRD.</p>' : ''}`;
@@ -20307,9 +20385,9 @@ function wetterHtml() {
   const W_ = WZ.wetter, e = W_.ergebnis, k = S.kampagne?.daten;
   return `<div class="knopfreihe"><select data-wz-wetter="klima" aria-label="Klima">${auswahlOptionen(WETTER_KLIMA, W_.klima)}</select>
       <select data-wz-wetter="jahreszeit" aria-label="Jahreszeit">${auswahlOptionen(JAHRESZEITEN.map(x => [x, x + (x === jahreszeitAuto() ? ' (laut Kalender)' : '')]), W_.jahreszeit || jahreszeitAuto())}</select>
-      <button type="button" class="knopf klein" data-wz-wetter-los>Wetter würfeln</button></div>
+      ${symKnopf('wuerfel', 'Wetter würfeln', 'data-wz-wetter-los', 'primaer')}</div>
     ${e ? `<div class="wz-ergebnis"><h3>${esc(e.kurz)}</h3>${e.regeln.map(r => `<p class="hinweis">${esc(r)}</p>`).join('')}
-      ${k ? '<button type="button" class="knopf-leise klein" data-wz-wetter-heute title="Zeigt das Wetter bis Tagesende in der Tischleiste neben dem Datum und vermerkt es in der Sitzungsnotiz">Als Wetter von heute übernehmen</button>' : ''}</div>`
+      ${k ? '<button type="button" class="knopf-leise klein" data-wz-wetter-heute title="Zeigt das Wetter bis Tagesende in der Tischleiste neben dem Datum und vermerkt es in der Sitzungsnotiz">Für heute übernehmen</button>' : ''}</div>`
       : `<p class="hinweis">${k?.wetter?.tag === heuteAbs() ? `Heute: ${esc(k.wetter.kurz)}` : ''}</p>`}`;
 }
 
@@ -20331,7 +20409,7 @@ const NG = { volk: 'mensch', adel: false, namen: [] };
 function namenKarteHtml() {
   return `<div class="knopfreihe ng-optionen"><select data-ng-volk aria-label="Volk">${auswahlOptionen(NAMEN_VOELKER, NG.volk)}</select>
       <label class="schalter"><input type="checkbox" data-ng-adel ${NG.adel ? 'checked' : ''}> adelig</label></div>
-    <div class="knopfreihe"><button type="button" class="knopf-leise klein" data-ng="m">♂ Männlich</button><button type="button" class="knopf-leise klein" data-ng="w">♀ Weiblich</button></div>
+    <div class="knopfreihe ng-g"><button type="button" class="knopf-leise klein" data-ng="m" title="Männliche Namen">♂</button><button type="button" class="knopf-leise klein" data-ng="w" title="Weibliche Namen">♀</button></div>
     <div id="ng-ergebnis" class="ng-ergebnis" role="status">${NG.namen.length ? NG.namen.map(n => `<button type="button" class="ng-name" data-ng-kopie="${esc(n)}" title="Kopieren">${esc(n)}</button>`).join('')
       : '<p class="hinweis erkl">Drei Vorschläge je Klick; ein Klick auf einen Namen kopiert ihn.</p>'}</div>`;
 }
@@ -20549,7 +20627,7 @@ function zufallKachelHtml() {
   if (!L.find(l => l.id === ZK.liste)) ZK.liste = L[0]?.id || null;
   if (!L.length) return `<p class="hinweis">Noch keine Liste.</p>${zufallVorlagenHtml()}<a href="#abenteuer" class="knopf-leise klein" data-zf-listen>Eigene Listen anlegen</a>`;
   return `<div class="knopfreihe zk-wahl"><select data-zk-liste aria-label="Liste">${auswahlOptionen(L.map(l => [l.id, `${l.name} (${zfAktiv(l).length})`]), ZK.liste)}</select>
-      <button type="button" class="knopf klein" data-zk="wuerfeln">🎲 Würfeln</button><a href="#abenteuer" class="symbol-knopf klein" data-zf-listen title="Listen bearbeiten" aria-label="Listen bearbeiten"><svg viewBox="0 0 24 24" aria-hidden="true">${SYM.stift}</svg></a></div>
+      ${symKnopf('wuerfel', 'Würfeln', 'data-zk="wuerfeln"', 'primaer')}<a href="#abenteuer" class="symbol-knopf" data-zf-listen title="Listen bearbeiten" aria-label="Listen bearbeiten"><svg viewBox="0 0 24 24" aria-hidden="true">${SYM.stift}</svg></a></div>
     ${ZK.eintrag ? zufallErgebnisHtml(ZK.eintrag, 'zk', ZK.liste) : ''}`;
 }
 document.addEventListener('change', ev => { if (ev.target.matches?.('[data-zk-liste]')) { ZK.liste = ev.target.value; ZK.eintrag = null; $('#wz-zufall').innerHTML = zufallKachelHtml(); } });
