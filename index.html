@@ -3185,6 +3185,10 @@ button.k-wz { font: inherit; border: 0; background: none; }
 @media (pointer: coarse) and (max-width: 900px) {
   :root:not(.touch-aus) .tischleiste { position: static !important; }
 }
+.marke .marke-version { display: block; margin-top: .2rem; font-family: var(--font-text, system-ui, sans-serif); font-weight: 400; font-size: .6rem; letter-spacing: .02em; text-transform: none; opacity: .6; }
+.marke-version-schmal { display: none; }
+.nav-schmal .marke { flex-direction: column; gap: .15rem; }
+.nav-schmal .marke-version-schmal { display: block; font-size: .55rem; opacity: .6; letter-spacing: .02em; font-family: var(--font-text, system-ui, sans-serif); }
 </style>
 </head>
 <body>
@@ -3865,7 +3869,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* ============================================================
    Konstanten
    ============================================================ */
-const VERSION = '1.22.1';
+const VERSION = '1.22.3';
 const FORMAT_WELT = 'dm-werkzeug-welt';
 const FORMAT_KAMPAGNE = 'dm-werkzeug-kampagne';
 const FORMAT_EXPORT = 'dm-werkzeug-welt-export';
@@ -5274,7 +5278,7 @@ async function exportWahlDialog() {
     <h3 class="ex-titel">Welten <span class="hinweis">mit Kampagnen, Abenteuern, Bildern und Kartenkacheln</span></h3>
     ${welten.map(w => zeile(w, 'welt', namen[w], w === wid() ? 'gerade geöffnet' : '')).join('')}
     <h3 class="ex-titel">Für alle Welten</h3>
-    ${KLON_QUELLEN().map(([id, , titel]) => zeile(id, 'quelle', titel, id === 'srd' ? `${anzahl(zahlen[id])}. Nur für deine eigenen Geräte, nicht zum Weitergeben.` : anzahl(zahlen[id]), id !== 'srd' && !!zahlen[id], !zahlen[id])).join('')}
+    ${KLON_QUELLEN().map(([id, , titel]) => zeile(id, 'quelle', titel, id === 'srd' ? `${anzahl(zahlen[id])}: das Nachschlagewerk mit Regeln, Zaubern und Monstern. Nur für deine eigenen Geräte, nicht zum Weitergeben.` : anzahl(zahlen[id]), !!zahlen[id], !zahlen[id])).join('')}
     ${zeile('ja', 'einst', 'Einstellungen', 'Design, Bedienung, Lautstärken, Soundboard-Belegung, Reihenfolge der Navigation. Speicherort und Ordnerzugriffe bleiben auf jedem Gerät eigen.')}
     <h3 class="ex-titel">Speichern</h3>
     ${speichernWaehlbar ? `<label class="ex-zeile"><input type="radio" name="ex-ziel" value="waehlen" checked><span><b>Speicherort wählen …</b><span class="hinweis">Ordner und Dateinamen selbst festlegen, z. B. einen USB-Stick oder Cloud-Ordner.</span></span></label>
@@ -5285,7 +5289,7 @@ async function exportWahlDialog() {
   const erg = await modal(html, (hg, zu) => {
     const ok = $('[data-ok]', hg), pruefen = () => { ok.disabled = !$$('input[data-gruppe]:checked', hg).length; };
     hg.addEventListener('change', pruefen);
-    $$('[data-alle]', hg).forEach(b => b.onclick = () => { $$('input[data-gruppe]:not(:disabled)', hg).forEach(c => { c.checked = b.dataset.alle === '1' && c.value !== 'srd'; }); pruefen(); });
+    $$('[data-alle]', hg).forEach(b => b.onclick = () => { $$('input[data-gruppe]:not(:disabled)', hg).forEach(c => { c.checked = b.dataset.alle === '1'; }); pruefen(); });
     $('[data-abbrechen]', hg).onclick = () => zu(null);
     $('[data-welt-einzeln]', hg).onclick = () => zu({ einzeln: true });
     ok.onclick = async () => {
@@ -5507,7 +5511,7 @@ function shellRendern() {
   app.className = 'app';
   app.innerHTML = `
     <aside class="schirm">
-      <div class="marke-zeile"><div class="marke">${LOGO_SVG}<span>Dungeon<br>Manager</span></div>
+      <div class="marke-zeile"><div class="marke">${LOGO_SVG}<span>Dungeon<br>Manager<small class="marke-version" title="Version des Dungeon Managers">Version ${VERSION}</small></span><small class="marke-version-schmal" title="Version des Dungeon Managers">${VERSION}</small></div>
         <div class="verlauf"><button type="button" id="nav-menue" class="verlauf-knopf" aria-expanded="false" aria-controls="app" title="Menü" aria-label="Menü">☰</button><button type="button" id="v-zurueck" class="verlauf-knopf" title="Zurück (Alt+←)" aria-label="Zurück">‹</button><button type="button" id="v-vor" class="verlauf-knopf" title="Vor (Alt+→)" aria-label="Vor">›</button><button type="button" id="nav-umschalten" class="verlauf-knopf" aria-label="Seitenleiste ein- oder ausklappen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15"/></svg></button></div></div>
       <button type="button" class="such-knopf" id="such-knopf" title="Suchen und anlegen (Strg+K): Einträge, Orte, Regeln finden oder Neues anlegen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="such-text">Suchen und anlegen</span><kbd>Strg K</kbd></button>
       <div class="schirm-daten">
