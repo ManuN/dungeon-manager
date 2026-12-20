@@ -3220,6 +3220,18 @@ button.k-wz { font: inherit; border: 0; background: none; }
   /* Speicherstand unten rechts statt über den Reitern */
   :root:not(.touch-aus) .stand-anzeige { top: auto !important; bottom: calc(.6rem + env(safe-area-inset-bottom, 0px)) !important; right: .6rem !important; opacity: .85; font-size: .72rem; }
 }
+/* Schriftstücke: zuerst nur ansehen */
+.schrift-raster.mit-ansicht { grid-template-columns: var(--spalte1, minmax(13rem, 17rem)) minmax(0, 1fr); }
+.schrift-anzeige { min-width: 0; }
+.sf-ansicht-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin-bottom: .8rem; }
+.sf-ansicht-kopf h2 { margin: 0; }
+.sf-ansicht-kopf .knopfreihe { flex-basis: 100%; margin: .2rem 0 0; align-items: center; }
+.sf-zur-liste-zeile { flex-basis: 100%; } @media (min-width: 1501px) { .sf-zur-liste-zeile { display: none; } }
+.sf-ansicht-kopf details.geheim { flex-basis: 100%; margin: .3rem 0 0; }
+.schrift-vorschau.sf-nur-bild { position: static; display: flex; justify-content: center; }
+.knopf-sym { width: 1em; height: 1em; margin-right: .35em; vertical-align: -.12em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1500px) { .schrift-raster.mit-ansicht > .trefferspalte, .schrift-raster.mit-ansicht > .spalten-griff { display: none; } .schrift-raster.mit-ansicht { grid-template-columns: minmax(0, 1fr) !important; } }
+.sf-form-kopf { margin: 0 0 .6rem; }
 </style>
 </head>
 <body>
@@ -3900,7 +3912,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* ============================================================
    Konstanten
    ============================================================ */
-const VERSION = '1.23.0';
+const VERSION = '1.23.2';
 const FORMAT_WELT = 'dm-werkzeug-welt';
 const FORMAT_KAMPAGNE = 'dm-werkzeug-kampagne';
 const FORMAT_EXPORT = 'dm-werkzeug-welt-export';
@@ -5185,7 +5197,7 @@ async function dateiAnbieten(dateiname, inhalt) {
   document.body.append(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  setTimeout(() => URL.revokeObjectURL(url), blob.size > 50 * 1048576 ? 10 * 60000 : 5000);   // große Downloads brauchen länger
 }
 
 // Alle Bilder einer Welt mit Unterordnern (bilder/karten, bilder/npcs …), als Pfade relativ zu „bilder“
@@ -5236,7 +5248,12 @@ async function allesExportieren({ welten = null, quellen = null, einstellungenMi
   meldung('Alles wird eingesammelt …');
   const enc = new TextEncoder(), dateien = [], quellenInfo = [], fehlend = [];
   let bytes = 0;
-  const dazu = async (name, blob) => { bytes += blob.size; dateien.push({ name, blob }); };
+  const dazu = async (name, blob) => {
+    bytes += blob.size;
+    // Kleine Dateien gleich kopieren (Welt und Kampagne werden evtl. während des Exports gespeichert, ein Verweis wäre dann ungültig);
+    // nur große Musik- und Klangdateien bleiben Verweise, damit der Arbeitsspeicher reicht
+    dateien.push({ name, blob: blob.size < 32 * 1048576 ? new Blob([await blob.arrayBuffer()]) : blob });
+  };
   for (const w of welten) for (const f of await speicherDateienSammeln(`welten/${w}`)) await dazu('speicher/' + f.pfad, f.blob);
   for (const [id, q, titel] of KLON_QUELLEN()) {
     if (!quellen.includes(id)) continue;
@@ -5252,12 +5269,26 @@ async function allesExportieren({ welten = null, quellen = null, einstellungenMi
   let gelesen = 0, gemeldet = 0;
   const gesamtMB = Math.max(1, Math.round(bytes / 1048576));
   if (bytes > 200 * 1048576) meldung(`ZIP wird gebaut (${gesamtMB.toLocaleString('de-DE')} MB) …`);
-  const zip = await zipBauenGross(dateien, n => {
-    gelesen += n;
-    if (bytes > 200 * 1048576 && gelesen - gemeldet > 250 * 1048576) { gemeldet = gelesen; meldung(`ZIP wird gebaut: ${Math.round(100 * gelesen / bytes)} % von ${gesamtMB.toLocaleString('de-DE')} MB …`); }
-  });
-  if (ziel) { const w = await ziel.createWritable(); await w.write(zip); await w.close(); }
-  else await dateiAnbieten(`dungeon-manager_${zeitstempelDatei()}.zip`, zip);
+  let zip;
+  try {
+    zip = await zipBauenGross(dateien, n => {
+      gelesen += n;
+      if (bytes > 200 * 1048576 && gelesen - gemeldet > 250 * 1048576) { gemeldet = gelesen; meldung(`ZIP wird gebaut: ${Math.round(100 * gelesen / bytes)} % von ${gesamtMB.toLocaleString('de-DE')} MB …`); }
+    });
+    // Bis 1,5 GB als ein Stück: manche Wege (Download über die Vorschau, Android) mögen zusammengesetzte Dateien nicht
+    if (zip.size < 1.5e9) zip = new Blob([await zip.arrayBuffer()], { type: 'application/zip' });
+    if (ziel) {
+      const w = await ziel.createWritable();
+      try { await w.write(zip); await w.close(); } catch (e) { await w.abort?.().catch(() => {}); throw e; }
+      const fertig = await ziel.getFile();
+      if (fertig.size !== zip.size) throw new Error(`Die Datei ist unvollständig (${fertig.size} von ${zip.size} Bytes).`);
+    } else await dateiAnbieten(`dungeon-manager_${zeitstempelDatei()}.zip`, zip);
+  } catch (e) {
+    console.error(e);
+    if (ziel) await ziel.remove?.().catch(() => {});
+    meldung(`Export fehlgeschlagen: ${fehlerText(e)}`, 'fehler');
+    return;
+  }
   for (const w of welten) await einst.set('sicherung:' + w, Date.now());
   meldung(`Exportiert${ziel ? ` nach „${ziel.name}“` : ''}: ${welten.length === 1 ? 'eine Welt' : welten.length + ' Welten'}, ${quellenInfo.filter(q => q.anzahl).map(q => `${q.titel} (${q.anzahl})`).join(', ') || 'keine weiteren Ordner'}, ${einstellungenMit ? Object.keys(einstellungen).length + ' Einstellungen' : 'keine Einstellungen'}, zusammen ${(zip.size / 1048576).toLocaleString('de-DE', { maximumFractionDigits: 1 })} MB.${fehlend.length ? ` Nicht lesbar: ${fehlend.join(', ')}.` : ''}`);
 }
@@ -14652,7 +14683,7 @@ function schriftAltesUmziehen(e) {
   if (!f.naegelUmgezogen && ['aushang', 'steckbrief'].includes(f.vorlage)) (e.verzierungen ||= []).push(...vzNaegel());
   delete f.siegel; delete f.siegelForm; f.naegelUmgezogen = true;
 }
-const SFS = { auswahl: null, q: '', offen: new Set(['text']) };
+const SFS = { auswahl: null, bearbeiten: null, q: '', offen: new Set(['text']) };   // bearbeiten: id des Schriftstücks im Formular, sonst nur das Bild
 // Tasten für die gewählte Verzierung gelten im ganzen Fenster, nicht nur, wenn der Fokus im Bereich liegt
 document.addEventListener('keydown', ev => { if (SFS.tasten && !ev.defaultPrevented && document.getElementById('sf-vorschau')) SFS.tasten(ev); });
 
@@ -14753,6 +14784,11 @@ async function ansichtSchrift(m) {
   const e = alle.find(x => x.id === SFS.auswahl);
   if (e && tab !== 'alle' && schriftGruppe(e.felder.vorlage) !== tab) { SFS.tab = 'alle'; return ansichtSchrift(m); }
   const f = e?.felder;
+  const bearb = !!e && SFS.bearbeiten === e.id;
+  if (e && !bearb) SFS.vzWahl = null;
+  const aktionen = e ? `${S.kampagne ? (handoutBeiGruppe(e) ? `<button type="button" class="knopf-leise" data-sf="zuruecknehmen" title="${esc(handoutBeiGruppe(e).notiz || '')}">Bei der Gruppe · zurücknehmen</button>`
+            : '<button type="button" class="knopf-leise" data-sf="uebergeben" title="Ins Gruppeninventar legen und im Protokoll vermerken">An die Gruppe übergeben</button>') : ''}
+          <span class="detail-symbole">${symKnopf('druck', 'Zur Druckmappe', `data-druck="eigen:${e.id}"`)}${symKnopf('kopie', 'Duplizieren', 'data-sf="kopie"')}${muellKnopf('data-sf="loeschen"', 'Schriftstück löschen')}</span>` : '';
   m.innerHTML = `<div class="breit">
     <div class="regel-kopf">
       <h1 class="seitentitel">Schriftstücke</h1>
@@ -14768,15 +14804,28 @@ async function ansichtSchrift(m) {
       const n = k === 'alle' ? alle.length : alle.filter(x => schriftGruppe(x.felder.vorlage) === k).length;
       return `<label><input type="radio" name="sf-reiter" value="${k}" ${tab === k ? 'checked' : ''}>${t} (${n})</label>`;
     }).join('')}</div>
-    <div class="schrift-raster ${e ? 'mit-detail' : ''}">
+    <div class="schrift-raster ${bearb ? 'mit-detail' : e ? 'mit-ansicht' : ''}">
       <div class="trefferspalte">
         <input type="search" class="suchfeld klein-such" id="sf-suche" aria-label="Schriftstücke durchsuchen" value="${esc(SFS.q)}" placeholder="Schriftstücke durchsuchen" autocomplete="off">
         <ol class="trefferliste">${liste.map(x => `<li><button type="button" data-sf="waehlen" data-id="${x.id}" aria-current="${x.id === SFS.auswahl}">
           <span class="t-mit-bild"><span class="t-daumen-rahmen"><img class="t-daumen" data-bild="${esc(bildVon(x))}" alt=""></span>
           <span><span class="t-name">${esc(anzeigeName(x))}</span><span class="t-zeile"><span class="t-art">${esc(SCHRIFT_VORLAGEN[x.felder.vorlage]?.name || '')}</span>${kzHtml(kennziffer(x))}</span></span></span></button></li>`).join('') || '<li class="mehr-hinweis">Noch keine Schriftstücke.</li>'}</ol>
       </div>
-      ${e ? `<div class="schrift-form formular ${f.fertig ? 'fertig-modus' : ''}">
-        <button type="button" class="knopf-leise klein sf-zur-liste" data-sf="liste">‹ Alle Schriftstücke</button>
+      ${e && !bearb ? `<div class="schrift-anzeige">
+        <div class="sf-ansicht-kopf">
+          <div class="sf-zur-liste-zeile"><button type="button" class="knopf-leise klein sf-zur-liste" data-sf="liste">‹ Alle Schriftstücke</button></div>
+          <h2>${esc(anzeigeName(e))}</h2><span class="hinweis">${esc(SCHRIFT_VORLAGEN[f.vorlage]?.name || '')}${f.datum ? ' · ' + esc(f.datum) : ''}</span>
+          <div class="knopfreihe">
+            <button type="button" class="knopf" data-sf="bearbeiten"><svg class="knopf-sym" viewBox="0 0 24 24" aria-hidden="true">${SYM.stift}</svg>Bearbeiten</button>
+            <button type="button" class="knopf-leise" data-sf="drucken">Drucken</button>
+            ${aktionen}
+          </div>
+          ${e.geheim?.trim() ? geheimHtml(e.geheim) : ''}
+        </div>
+        <div class="schrift-vorschau sf-nur-bild" id="sf-vorschau">${schriftHtml(e)}</div>
+      </div>` : ''}
+      ${bearb ? `<div class="schrift-form formular ${f.fertig ? 'fertig-modus' : ''}">
+        <div class="knopfreihe sf-form-kopf"><button type="button" class="knopf" data-sf="fertig-bearb">Fertig</button><button type="button" class="knopf-leise klein sf-zur-liste" data-sf="liste">‹ Alle Schriftstücke</button></div>
         <label class="feld"><span>Titel</span><input type="text" data-sfe="name" value="${esc(e.name)}"></label>
         <label class="schalter sf-modus"><input type="checkbox" data-sf-modus ${f.fertig ? 'checked' : ''}> Fertiges Bild verwenden</label>
         <div class="sf-nur-fertig"><div class="knopfreihe"><button type="button" class="knopf" data-sf-fertig="neu">${f.fertigBild ? 'Anderes Bild wählen' : 'Bild wählen'}</button>${f.fertigBild ? '<button type="button" class="knopf-leise" data-sf-fertig="weg">Bild entfernen</button>' : ''}</div>
@@ -14828,14 +14877,12 @@ async function ansichtSchrift(m) {
         </details>
         <label class="feld"><span>Nur für dich</span><textarea rows="2" data-sfe="geheim">${esc(e.geheim)}</textarea></label>
         <div class="knopfreihe">
-          <button type="button" class="knopf" data-sf="drucken">Drucken</button>
-
-          ${S.kampagne ? (handoutBeiGruppe(e) ? `<button type="button" class="knopf-leise" data-sf="zuruecknehmen" title="${esc(handoutBeiGruppe(e).notiz || '')}">Bei der Gruppe · zurücknehmen</button>`
-            : '<button type="button" class="knopf-leise" data-sf="uebergeben" title="Ins Gruppeninventar legen und im Protokoll vermerken">An die Gruppe übergeben</button>') : ''}
-          <span class="detail-symbole">${symKnopf('druck', 'Zur Druckmappe', `data-druck="eigen:${e.id}"`)}${symKnopf('kopie', 'Duplizieren', 'data-sf="kopie"')}${muellKnopf('data-sf="loeschen"', 'Schriftstück löschen')}</span>
+          <button type="button" class="knopf" data-sf="fertig-bearb">Fertig</button>
+          <button type="button" class="knopf-leise" data-sf="drucken">Drucken</button>
+          ${aktionen}
         </div>
       </div>
-      <div class="schrift-vorschau" id="sf-vorschau">${schriftHtml(e)}</div>` : '<p class="detail-leer">Wähle links ein Schriftstück oder leg mit einer Vorlage ein neues an.</p>'}
+      <div class="schrift-vorschau" id="sf-vorschau">${schriftHtml(e)}</div>` : ''}${e ? '' : '<p class="detail-leer">Wähle links ein Schriftstück oder leg mit einer Vorlage ein neues an.</p>'}
     </div>
   </div>`;
   const vorschauZeichnen = () => {
@@ -14847,7 +14894,9 @@ async function ansichtSchrift(m) {
     if (blatt) {   // fertige Bilder haben kein Blatt
       let z = Math.min(1, (v.clientWidth - 8) / blatt.offsetWidth);
       // Hochkant auf dem Tablet steht die Vorschau über dem Formular: dann auch in der Höhe begrenzen
-      if (matchMedia('(max-width: 1000px)').matches) z = Math.min(z, (innerHeight * .5) / blatt.offsetHeight);
+      if (bearb && matchMedia('(max-width: 1000px)').matches) z = Math.min(z, (innerHeight * .5) / blatt.offsetHeight);
+      // Nur ansehen: ganzes Blatt auf einen Blick
+      if (!bearb) z = Math.min(z, Math.max(.25, (innerHeight - 170) / blatt.offsetHeight));
       blatt.style.zoom = z;
     }
     verzGriffeZeichnen();
@@ -14885,7 +14934,7 @@ async function ansichtSchrift(m) {
     verzSpeichern(); ansichtSchrift(m);
   };
   const vorschau = $('#sf-vorschau', m);
-  if (vorschau && e) {
+  if (vorschau && e && bearb) {
     vorschau.onpointerdown = ev => {
       const t = ev.target.closest('.vz-treffer');
       if (!t) { if (SFS.vzWahl && ev.target.closest('.schrift-blatt')) { SFS.vzWahl = null; verzGriffeZeichnen(); $('#vz-panel', m) && ($('#vz-panel', m).outerHTML = verzPanelHtml(e)); } return; }
@@ -14993,9 +15042,11 @@ async function ansichtSchrift(m) {
     const b = ev.target.closest('[data-sf]');
     if (!b) return;
     switch (b.dataset.sf) {
-      case 'waehlen': SFS.auswahl = b.dataset.id; SFS.vzWahl = null; break;
-      case 'liste': SFS.auswahl = null; SFS.vzWahl = null; break;
-      case 'neu': { const neu = neuesSchriftstueck($('#sf-neu-vorlage', m).value); W().eintraege.push(neu); SFS.auswahl = neu.id; S.welt.aendern(); break; }
+      case 'waehlen': SFS.auswahl = b.dataset.id; SFS.bearbeiten = null; SFS.vzWahl = null; break;
+      case 'liste': SFS.auswahl = null; SFS.bearbeiten = null; SFS.vzWahl = null; break;
+      case 'bearbeiten': SFS.bearbeiten = e?.id || null; break;
+      case 'fertig-bearb': SFS.bearbeiten = null; SFS.vzWahl = null; break;
+      case 'neu': { const neu = neuesSchriftstueck($('#sf-neu-vorlage', m).value); W().eintraege.push(neu); SFS.auswahl = neu.id; SFS.bearbeiten = neu.id; S.welt.aendern(); break; }
       case 'kopie': { const k = JSON.parse(JSON.stringify(e)); Object.assign(k, { id: uid(), name: `${e.name} (Kopie)`, erstellt: new Date().toISOString() }); delete k.nr; W().eintraege.push(k); SFS.auswahl = k.id; S.welt.aendern(); break; }
       case 'loeschen': {
         const wahl = await frage({ titel: 'Schriftstück löschen?', text: `„${anzeigeName(e)}“ wird gelöscht.`, knoepfe: [{ wert: 'ja', text: 'Löschen', art: 'knopf-gefahr' }] });
