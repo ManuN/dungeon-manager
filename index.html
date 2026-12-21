@@ -3400,6 +3400,49 @@ button.k-wz { font: inherit; border: 0; background: none; }
 .marke .logo { --logo-kante: var(--schirm, #1b2421); }
 .marke-gross .logo { --logo-kante: var(--grund); }
 .wb-titelblatt .logo { --logo-kante: #f4ebd5; }
+
+/* p138: Beziehungsnetz entschlackt */
+.netz-seite .regel-kopf { margin-bottom: .6rem; }
+.nz-leiste { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .8rem; margin: 0 0 .6rem; }
+.nz-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.nz-chip { display: inline-flex; align-items: center; gap: .35rem; padding: .22rem .65rem; border: 1px solid var(--linie); border-radius: 999px; background: var(--flaeche); color: var(--tinte); font: inherit; font-size: .84rem; cursor: pointer; min-height: 0; }
+.nz-chip.aus { background: transparent; color: var(--tinte-3, var(--tinte-2)); border-style: dashed; }
+.nz-chip.aus .nz-punkt, .nz-chip.aus .nz-linie { opacity: .3; }
+.nz-chip .nz-linie { width: 1.2rem; height: .4rem; }
+.nz-filter-knopf { display: inline-flex; align-items: center; }
+.nz-filter-knopf.an { background: color-mix(in srgb, var(--akzent) 14%, var(--flaeche)); border-color: var(--akzent); }
+.nz-zahl-punkt { display: inline-grid; place-items: center; min-width: 1.2rem; height: 1.2rem; margin-left: .35rem; border-radius: 999px; background: var(--akzent); color: #fff; font-size: .72rem; font-weight: 700; }
+.nz-zahl { margin-left: auto; font-size: .82rem; }
+.netz-seite .netz-buehne { height: calc(100vh - 13rem); }
+.netz-buehne .nz-karte { position: absolute; top: .6rem; right: .6rem; bottom: auto; width: min(21rem, calc(100% - 4.5rem)); max-height: calc(100% - 1.2rem); overflow: auto; z-index: 3; padding: .8rem .95rem; border-radius: 14px; background: var(--flaeche); box-shadow: var(--schatten-2); cursor: auto; }
+.netz-buehne .nz-karte[hidden] { display: none; }
+.nz-karte-kopf { display: flex; align-items: center; gap: .6rem; margin-bottom: .4rem; }
+.nz-karte-kopf h2 { margin: 0; font-size: 1.1rem; flex: 1 1 auto; min-width: 0; }
+.nz-kopf-text { flex: 1 1 auto; min-width: 0; } .nz-kopf-text p { margin: .1rem 0 0; }
+.nz-karte .nz-bild { width: 2.8rem; height: 2.8rem; border-radius: 50%; object-fit: cover; flex: none; }
+.nz-karte h3 { font-size: .92rem; margin: .7rem 0 .35rem; }
+.nz-karte .knopfreihe { margin: .3rem 0; }
+.nz-liste { gap: .55rem; }
+.nz-zeile { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.nz-zeile .link-knopf { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nz-art-chip { flex: none; display: inline-flex; align-items: center; gap: .2rem; padding: .12rem .5rem .12rem .45rem; border: 1px solid var(--linie); border-left: 4px solid var(--art, var(--linie)); border-radius: 6px; background: var(--flaeche); color: var(--tinte); font: inherit; font-size: .78rem; cursor: pointer; min-height: 0; }
+.nz-art-chip.leer { border-style: dashed; color: var(--tinte-2); }
+.nz-auto { font-size: .68rem; color: var(--tinte-2); margin-left: .2rem; }
+.nz-liste .nz-beleg { margin: .15rem 0 0 1.05rem; font-size: .8rem; color: var(--tinte-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.netz-kanten line { pointer-events: none; }
+.netz-kanten line.nz-treffer { stroke: transparent !important; stroke-width: 16; pointer-events: stroke; cursor: pointer; opacity: 1 !important; }
+.nz-art-optionen { display: grid; gap: .25rem; margin: .6rem 0; }
+.nz-art-option { display: flex; align-items: center; gap: .6rem; padding: .45rem .6rem; border: 1px solid transparent; border-radius: 8px; background: none; font: inherit; color: var(--tinte); text-align: left; cursor: pointer; }
+.nz-art-option:hover, .nz-art-option:focus-visible { background: var(--flaeche-2); }
+.nz-art-option.aktiv { border-color: var(--akzent); background: color-mix(in srgb, var(--akzent) 10%, var(--flaeche)); font-weight: 600; }
+.nz-art-option .nz-linie { width: 1.8rem; height: .5rem; flex: none; }
+.nz-art-option .nz-linie line { stroke-width: 3; stroke: var(--tinte-2); }
+.nz-art-option small { display: block; font-weight: 400; color: var(--tinte-2); font-size: .78rem; }
+.modal.nz-art-dialog { max-width: 24rem; }
+@media (max-width: 1000px) { .netz-seite .netz-buehne { height: 62vh; } }
+.netz-seite .nk-name { font-size: .72rem; font-weight: 600; }
+.netz-seite .netz-knoten.gedimmt .nk-name { visibility: hidden; }
+@media (pointer: coarse) { :root:not(.touch-aus) .nz-chip { padding: .45rem .8rem; } :root:not(.touch-aus) .nz-art-chip { padding: .35rem .6rem; } }
 </style>
 </head>
 <body>
@@ -4080,7 +4123,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* ============================================================
    Konstanten
    ============================================================ */
-const VERSION = '1.29.0';
+const VERSION = '1.30.1';
 const FORMAT_WELT = 'dm-werkzeug-welt';
 const FORMAT_KAMPAGNE = 'dm-werkzeug-kampagne';
 const FORMAT_EXPORT = 'dm-werkzeug-welt-export';
@@ -5622,16 +5665,27 @@ async function bilderKopieren(von, nach, weltVon, weltNach) {
 // Genaue Auskunft, warum eine Datei nicht lesbar ist (Größe, Anfang, Ende)
 async function dateiDiagnose(datei) {
   const gr = datei.size >= 1e9 ? `${(datei.size / 1e9).toLocaleString('de-DE', { maximumFractionDigits: 2 })} GB` : datei.size >= 1e6 ? `${Math.round(datei.size / 1e6).toLocaleString('de-DE')} MB` : `${Math.max(1, Math.round(datei.size / 1e3))} KB`;
-  if (!datei.size) return 'Die Datei ist leer (0 Byte). Wahrscheinlich wurde sie nicht vollständig kopiert oder ist noch nicht heruntergeladen.';
+  const wer = `„${datei.name || 'ohne Namen'}“ (${gr})`;
+  if (!datei.size) return `${wer.replace(/ \(.*\)$/, '')} ist leer (0 Byte). Wahrscheinlich wurde sie nicht vollständig kopiert oder ist noch nicht heruntergeladen.`;
   let anfang, ende;
-  try { anfang = new Uint8Array(await datei.slice(0, 4).arrayBuffer()); } catch (e) { return `Die Datei (${gr}) lässt sich auf diesem Gerät nicht lesen (${e.name}). Kopiere sie in den Download-Ordner des Tablets und wähle sie dort aus.`; }
+  try { anfang = new Uint8Array(await datei.slice(0, 64).arrayBuffer()); } catch (e) { return `${wer} lässt sich auf diesem Gerät nicht lesen (${e.name}). Wird sie vielleicht gerade noch kopiert oder synchronisiert? Warte kurz, kopiere sie sonst in den Download-Ordner des Tablets und wähle sie dort aus.`; }
   try { ende = new Uint8Array(await datei.slice(Math.max(0, datei.size - 65557)).arrayBuffer()); } catch { ende = new Uint8Array(); }
   const pk = anfang[0] === 0x50 && anfang[1] === 0x4B;
   let schluss = false; for (let i = ende.length - 22; i >= 0; i--) if (ende[i] === 0x50 && ende[i + 1] === 0x4B && ende[i + 2] === 5 && ende[i + 3] === 6) { schluss = true; break; }
-  if (pk && !schluss) return `Die ZIP-Datei (${gr}) ist unvollständig: Der Anfang ist da, das Ende fehlt. Sie wurde wohl nicht ganz kopiert. Prüfe die Größe am PC und kopiere sie erneut.`;
-  if (!pk && schluss) return `Der Anfang der ZIP-Datei (${gr}) fehlt oder ist beschädigt. Kopiere sie erneut.`;
-  if (!pk) return `Die Datei (${gr}) ist keine ZIP-Datei: Sie beginnt mit ${[...anfang].map(b => b.toString(16).padStart(2, '0')).join(' ') || 'nichts'}. Wurde vielleicht nur ein Platzhalter (z. B. aus einer Cloud) statt der echten Datei gewählt?`;
-  return '';
+  if (pk && !schluss) return `Die ZIP-Datei ${wer} ist unvollständig: Der Anfang ist da, das Ende fehlt. Sie wurde wohl nicht ganz kopiert. Prüfe die Größe am PC und kopiere sie erneut.`;
+  if (!pk && schluss) return `Der Anfang der ZIP-Datei ${wer} fehlt oder ist beschädigt. Kopiere sie erneut.`;
+  if (pk) return '';
+  const text = new TextDecoder('utf-8', { fatal: false }).decode(anfang).replace(/^\uFEFF/, '').trimStart();
+  if (/^<(!doctype|html|head|body|\?xml|meta|script)/i.test(text)) return `${wer} ist eine Webseite (HTML), keine Exportdatei. Wahrscheinlich wurde beim Herunterladen, etwa über einen Cloud-Link, die Seite statt der Datei gespeichert. Lade die ZIP-Datei direkt herunter oder kopiere sie per Kabel.`;
+  if (text.startsWith('{') || text.startsWith('[')) {
+    if (datei.size > 300e6) return `${wer} ist eine sehr große JSON-Datei; die kann dieses Gerät nicht am Stück lesen. Exportiere als ZIP.`;
+    let roh;
+    try { roh = await datei.text(); } catch (e) { return `${wer} lässt sich nicht vollständig lesen (${e.name}). Wird sie gerade noch kopiert oder synchronisiert?`; }
+    try { JSON.parse(roh.replace(/^\uFEFF/, '')); return ''; }
+    catch (e) { return `${wer} ist eine JSON-Datei, aber beschädigt oder abgeschnitten${/\}\s*$/.test(roh) ? '' : ' (das Ende fehlt)'}. Kopiere sie erneut. Technisch: ${e.message}`; }
+  }
+  const hex = [...anfang.slice(0, 4)].map(b => b.toString(16).padStart(2, '0')).join(' ');
+  return `${wer} ist weder eine ZIP- noch eine JSON-Datei: Sie beginnt mit „${hex}“${/^[\x20-\x7E\s]{4}/.test(text) ? ` („${esc(text.slice(0, 24))}…“)` : ''}. Wurde vielleicht die falsche Datei oder nur ein Platzhalter aus einer Cloud gewählt?`;
 }
 
 async function importieren(datei) {
@@ -5639,7 +5693,7 @@ async function importieren(datei) {
   let kopf;
   try { kopf = new Uint8Array(await datei.slice(0, 4).arrayBuffer()); }
   catch { meldung(`Import nicht möglich: ${await dateiDiagnose(datei)}`, 'fehler'); return; }
-  const istZip = kopf[0] === 0x50 && kopf[1] === 0x4B && kopf[2] === 0x03 && kopf[3] === 0x04;   // „PK“
+  const istZip = kopf[0] === 0x50 && kopf[1] === 0x4B;   // „PK“: ZIP (das Inhaltsverzeichnis wird am Ende gelesen)
   if (!istZip && (/\.zip$/i.test(datei.name) || datei.size > 200e6)) { meldung(`Import nicht möglich: ${await dateiDiagnose(datei)}`, 'fehler'); return; }
   if (istZip) {
     try {
@@ -5653,8 +5707,8 @@ async function importieren(datei) {
       bilder = inhalt.filter(x => x.name.startsWith('bilder/') && !x.name.endsWith('/') && !x.name.includes('..'));
     } catch (e) { meldung(`Import nicht möglich: ${(await dateiDiagnose(datei)) || fehlerText(e)}`, 'fehler'); return; }
   } else {
-    try { d = JSON.parse(await datei.text()); }
-    catch { meldung('Die Datei ist weder eine gültige JSON- noch eine ZIP-Datei.', 'fehler'); return; }
+    try { d = JSON.parse((await datei.text()).replace(/^\uFEFF/, '')); }
+    catch (e) { meldung(`Import nicht möglich: ${(await dateiDiagnose(datei)) || fehlerText(e)}`, 'fehler'); return; }
   }
 
   if (d?.format === FORMAT_EXPORT && typeof d.welt?.name === 'string') {
@@ -16544,7 +16598,7 @@ async function eintraegeQuelleDatei(datei) {
     if (!j) throw new Error('In der ZIP-Datei fehlt „eintraege.json“ oder „welt.json“.');
     d = JSON.parse(new TextDecoder().decode(j.daten));
   } else {
-    try { d = JSON.parse(await datei.text()); } catch { throw new Error('Die Datei ist weder eine gültige JSON- noch eine ZIP-Datei.'); }
+    try { d = JSON.parse((await datei.text()).replace(/^\uFEFF/, '')); } catch (e) { throw new Error((await dateiDiagnose(datei)) || fehlerText(e)); }
   }
   const bild = async rel => (dateien.has(rel) ? new Blob([dateien.get(rel)]) : null);
   if (d?.format === FORMAT_EINTRAEGE && Array.isArray(d.eintraege)) return { eintraege: d.eintraege, namen: d.namen || {}, herkunft: d.welt ? `Welt „${d.welt}“` : datei.name, bild, allesGewaehlt: true, zuschnitte: d.zuschnitte || {} };
@@ -21447,25 +21501,25 @@ function linkIndex() {
    Beziehungsnetz: automatisch aus den @-Erwähnungen in den Texten
    ============================================================ */
 const NETZ_GRUPPEN = [
-  { id: 'person', titel: 'Personen', farbe: '#8a2d1c', arten: ['npc'] },
-  { id: 'gruppe', titel: 'Fraktionen und Reiche', farbe: '#2f5d8a', arten: ['fraktion', 'reich'] },
-  { id: 'ort', titel: 'Orte', farbe: '#2f6b4f', arten: ['ort'] },
-  { id: 'glaube', titel: 'Glaube und Kultur', farbe: '#6b3f8a', arten: ['religion', 'gottheit', 'volk', 'brauch', 'sprache'] },
-  { id: 'ding', titel: 'Gegenstände und Schriftstücke', farbe: '#8a6a1c', arten: ['gegenstand', 'schriftstueck', 'pflanze', 'gift'] },
-  { id: 'monster', titel: 'Monster', farbe: '#4a4a4a', arten: ['monster'] },
-  { id: 'wissen', titel: 'Weltwissen', farbe: '#4f6b78', arten: [] },
+  { id: 'person', titel: 'Personen', kurz: 'Personen', farbe: '#8a2d1c', arten: ['npc'] },
+  { id: 'gruppe', titel: 'Fraktionen und Reiche', kurz: 'Gruppen', farbe: '#2f5d8a', arten: ['fraktion', 'reich'] },
+  { id: 'ort', titel: 'Orte', kurz: 'Orte', farbe: '#2f6b4f', arten: ['ort'] },
+  { id: 'glaube', titel: 'Glaube und Kultur', kurz: 'Glaube', farbe: '#6b3f8a', arten: ['religion', 'gottheit', 'volk', 'brauch', 'sprache'] },
+  { id: 'ding', titel: 'Gegenstände und Schriftstücke', kurz: 'Dinge', farbe: '#8a6a1c', arten: ['gegenstand', 'schriftstueck', 'pflanze', 'gift'] },
+  { id: 'monster', titel: 'Monster', kurz: 'Monster', farbe: '#4a4a4a', arten: ['monster'] },
+  { id: 'wissen', titel: 'Weltwissen', kurz: 'Wissen', farbe: '#4f6b78', arten: [] },
 ];
 /* Art einer Beziehung: aus der Textstelle erkannt oder im Netz selbst gesetzt (W().netz.arten["a|b"]) */
 const NETZ_ARTEN = [
-  { id: 'liebe', titel: 'Liebe, Ehe', farbe: '#c04a86', strich: '', muster: /lieb(t|e|te|haber)|geliebt|verliebt|verlobt|heirat|verheiratet|ehe(frau|mann|paar)|gatt(e|in)|affäre|schwarm/i },
-  { id: 'familie', titel: 'Familie', farbe: '#7a4aa0', strich: '', muster: /bruder|brüder|schwester|vater|mutter|eltern|sohn|söhne|tochter|töchter|onkel|tante|neffe|nichte|cousin|großvater|großmutter|enkel|verwandt|familie|sippe|witwe|zwilling|ahn(e|in)/i },
-  { id: 'feind', titel: 'Feindschaft, Rivalität', farbe: '#b0302a', strich: '', muster: /feind|hass|hasst|rival|verfeind|rache|rächen|bekämpf|tötete|ermordet|mörder|verrat|verriet|intrig|bedroht|fehde|gegner/i },
-  { id: 'schuld', titel: 'Schuld, Erpressung', farbe: '#c06a1c', strich: '3 5', muster: /schuldet|schulden|erpress|abhängig|verdankt|druckmittel|in der hand|gefallen schuldig/i },
-  { id: 'glaube', titel: 'Glaube, Verehrung', farbe: '#2a7a7a', strich: '', muster: /verehrt|gottheit|betet|geweiht|anbet|glaube|kult|tempel|segen|gesegnet/i },
-  { id: 'dienst', titel: 'Dienst, Rangordnung', farbe: '#2f5d9a', strich: '9 4', muster: /dient|diener|untergeb|befehl|\bherr(in)?\b|meister|lehrling|schüler|anführer|hauptmann|vasall|arbeitet für|angestellt|leibwächter|gehorcht|söldner|spion|agent|mitglied|gehört zu|anhänger|knappe/i },
-  { id: 'freund', titel: 'Freundschaft, Bündnis', farbe: '#2f7a4a', strich: '', muster: /freund|verbündet|bündnis|vertraut|hilft|half|beschützt|rettete|gerettet|kamerad|gefährt|unterstützt|mag\b/i },
-  { id: 'handel', titel: 'Handel, Geschäft', farbe: '#8a6a1c', strich: '1 6', muster: /handel|händler|kauft|verkauft|liefert|beliefert|geschäft|kunde|schmuggel|zahlt|bezahlt|auftrag|vertrag|pacht/i },
-  { id: 'besitz', titel: 'Ort, Besitz', farbe: '#6e6a60', strich: '2 4', muster: /^(inventar|beute|encounter)|\n (inventar|beute|encounter)|besitzt|führt (die|das|den)|betreibt|leitet|wohnt|lebt in|haust|herrscht über|versteckt|bewacht|liegt in|steht in/i },
+  { id: 'liebe', titel: 'Liebe, Ehe', kurz: 'Liebe', farbe: '#c04a86', strich: '', muster: /lieb(t|e|te|haber)|geliebt|verliebt|verlobt|heirat|verheiratet|ehe(frau|mann|paar)|gatt(e|in)|affäre|schwarm/i },
+  { id: 'familie', titel: 'Familie', kurz: 'Familie', farbe: '#7a4aa0', strich: '', muster: /bruder|brüder|schwester|vater|mutter|eltern|sohn|söhne|tochter|töchter|onkel|tante|neffe|nichte|cousin|großvater|großmutter|enkel|verwandt|familie|sippe|witwe|zwilling|ahn(e|in)/i },
+  { id: 'feind', titel: 'Feindschaft, Rivalität', kurz: 'Feindschaft', farbe: '#b0302a', strich: '', muster: /feind|hass|hasst|rival|verfeind|rache|rächen|bekämpf|tötete|ermordet|mörder|verrat|verriet|intrig|bedroht|fehde|gegner/i },
+  { id: 'schuld', titel: 'Schuld, Erpressung', kurz: 'Schuld', farbe: '#c06a1c', strich: '', muster: /schuldet|schulden|erpress|abhängig|verdankt|druckmittel|in der hand|gefallen schuldig/i },
+  { id: 'glaube', titel: 'Glaube, Verehrung', kurz: 'Glaube', farbe: '#2a7a7a', strich: '', muster: /verehrt|gottheit|betet|geweiht|anbet|glaube|kult|tempel|segen|gesegnet/i },
+  { id: 'dienst', titel: 'Dienst, Rangordnung', kurz: 'Dienst', farbe: '#2f5d9a', strich: '', muster: /dient|diener|untergeb|befehl|\bherr(in)?\b|meister|lehrling|schüler|anführer|hauptmann|vasall|arbeitet für|angestellt|leibwächter|gehorcht|söldner|spion|agent|mitglied|gehört zu|anhänger|knappe/i },
+  { id: 'freund', titel: 'Freundschaft, Bündnis', kurz: 'Freundschaft', farbe: '#2f7a4a', strich: '', muster: /freund|verbündet|bündnis|vertraut|hilft|half|beschützt|rettete|gerettet|kamerad|gefährt|unterstützt|mag\b/i },
+  { id: 'handel', titel: 'Handel, Geschäft', kurz: 'Handel', farbe: '#8a6a1c', strich: '', muster: /handel|händler|kauft|verkauft|liefert|beliefert|geschäft|kunde|schmuggel|zahlt|bezahlt|auftrag|vertrag|pacht/i },
+  { id: 'besitz', titel: 'Ort, Besitz', kurz: 'Besitz', farbe: '#6e6a60', strich: '2 4', muster: /^(inventar|beute|encounter)|\n (inventar|beute|encounter)|besitzt|führt (die|das|den)|betreibt|leitet|wohnt|lebt in|haust|herrscht über|versteckt|bewacht|liegt in|steht in/i },
 ];
 const netzArt = id => NETZ_ARTEN.find(a => a.id === id) || null;
 function netzArtErkennen(belege) {
@@ -21622,10 +21676,10 @@ async function ansichtNetz(m) {
     <div class="regel-kopf"><h1 class="seitentitel">Beziehungsnetz</h1>
       <div class="knopfreihe" style="margin:0"><input type="search" id="nz-suche" class="suchfeld klein" placeholder="Eintrag finden" autocomplete="off" aria-label="Eintrag im Netz finden">
       ${symKnopf('anordnen', 'Neu anordnen: alle Knoten neu verteilen, auch selbst verschobene', 'data-nz="anordnen"')}</div></div>
-    <div class="netz-raster">
-      <div class="netz-buehne" id="nz-buehne" tabindex="0" aria-label="Beziehungsnetz. Ziehen verschiebt, Mausrad oder zwei Finger zoomen."><div class="netz-welt" id="nz-welt"></div>
-        <div class="netz-zoom"><button type="button" class="icon-knopf" data-nz="plus" aria-label="Hineinzoomen">+</button><button type="button" class="icon-knopf" data-nz="minus" aria-label="Herauszoomen">−</button><button type="button" class="icon-knopf" data-nz="einpassen" aria-label="Alles zeigen" title="Alles zeigen">⤢</button></div></div>
-      <aside class="netz-seitenleiste" id="nz-seite"></aside>
+    <div class="nz-leiste" id="nz-leiste"></div>
+    <div class="netz-buehne" id="nz-buehne" tabindex="0" aria-label="Beziehungsnetz. Ziehen verschiebt, Mausrad oder zwei Finger zoomen."><div class="netz-welt" id="nz-welt"></div>
+      <div class="netz-zoom"><button type="button" class="icon-knopf" data-nz="plus" aria-label="Hineinzoomen">+</button><button type="button" class="icon-knopf" data-nz="minus" aria-label="Herauszoomen">−</button><button type="button" class="icon-knopf" data-nz="einpassen" aria-label="Alles zeigen" title="Alles zeigen">⤢</button></div>
+      <aside class="netz-seitenleiste nz-karte" id="nz-seite" hidden></aside>
     </div></div>`;
   const buehne = $('#nz-buehne', m), welt = $('#nz-welt', m);
   let daten, sicht = NZ.sicht ? { ...NZ.sicht } : null;
@@ -21646,59 +21700,78 @@ async function ansichtNetz(m) {
     const linien = daten.kanten.map(k => {
       const a = byId.get(k.a), b = byId.get(k.b); if (!a || !b) return '';
       const aktiv = fokus && (k.a === fokus || k.b === fokus);
-      const felder = [...new Set(k.belege.map(x => x.feld))].join(', ');
-      const art = netzArt(k.art);
-      return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="${k.nurOrt ? 'nur-ort' : ''} ${art ? 'mit-art' : ''} ${aktiv ? 'aktiv' : fokus ? 'gedimmt' : ''}" ${art ? `style="--art:${art.farbe}" ${art.strich ? `stroke-dasharray="${art.strich}"` : ''}` : ''} stroke-width="${Math.min(5, 1.2 + k.belege.length * .8) + (art ? .6 : 0)}"/>
-        ${aktiv ? `<text x="${(a.x + b.x) / 2}" y="${(a.y + b.y) / 2 - 5}" text-anchor="middle">${esc([art?.titel, felder].filter(Boolean).join(' · '))}</text>` : ''}`;
+      const art = netzArt(k.art), xy = `x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"`;
+      return `<line ${xy} data-kk="${esc(k.key)}" class="${k.nurOrt ? 'nur-ort' : ''} ${art ? 'mit-art' : ''} ${aktiv ? 'aktiv' : fokus ? 'gedimmt' : ''}" ${art ? `style="--art:${art.farbe}" ${art.strich ? `stroke-dasharray="${art.strich}"` : ''}` : ''} stroke-width="${Math.min(4, 1.2 + k.belege.length * .6) + (art ? .5 : 0)}"/>
+        ${k.nurOrt ? '' : `<line ${xy} class="nz-treffer" data-nz-kante="${esc(k.key)}"><title>${esc(art ? art.titel : 'Art der Beziehung wählen')}</title></line>`}
+        ${aktiv && art ? `<text data-kt="${esc(k.key)}" x="${(a.x + b.x) / 2}" y="${(a.y + b.y) / 2 - 5}" text-anchor="middle">${esc(art.kurz || art.titel)}</text>` : ''}`;
     }).join('');
-    welt.innerHTML = `<svg class="netz-kanten" width="1" height="1" aria-hidden="true">${linien}</svg>` + daten.knoten.map(k => {
+    welt.innerHTML = `<svg class="netz-kanten" width="1" height="1">${linien}</svg>` + daten.knoten.map(k => {
       const nf = NZ.funktion && k.e.art === 'npc' ? npcFunktion(k.e.felder?.funktion) : null;
-      const g = nf ? { farbe: nf.farbe } : netzGruppe(k.e.art), gr = Math.round(46 + Math.min(26, k.grad * 4));
+      const g = nf ? { farbe: nf.farbe } : netzGruppe(k.e.art), gr = Math.round(42 + Math.min(22, k.grad * 4));
       const kl = fokus ? (k.id === fokus ? 'gewaehlt' : nah.has(k.id) ? 'nah' : 'gedimmt') : '';
       return `<button type="button" class="netz-knoten ${kl} ${k.fest ? 'fest' : ''}" data-nz-knoten="${k.id}" style="left:${k.x}px;top:${k.y}px;--g:${gr}px;--farbe:${g.farbe}" title="${esc(anzeigeName(k.e))} · ${esc(ARTEN[k.e.art]?.titel || '')}${k.grad ? ` · ${k.grad} Verbindung${k.grad === 1 ? '' : 'en'}` : ''}">
         <span class="nk-bild">${bildVon(k.e) ? `<img data-bild="${esc(bildVon(k.e))}" alt="">` : `<span>${esc(kuerzelVon(anzeigeName(k.e)))}</span>`}</span><span class="nk-name">${esc(anzeigeName(k.e))}</span></button>`;
     }).join('');
     bilderEinsetzen(welt);
   };
+  // Leiste: Gruppen als Schalter, Filter-Knopf, Zahlen
+  const leiste = () => {
+    const extra = NZ.artAus.size + (NZ.ab ? 1 : 0) + (NZ.orte ? 1 : 0) + (NZ.einzeln ? 1 : 0) + (NZ.funktion ? 1 : 0);
+    $('#nz-leiste', m).innerHTML = `<div class="nz-chips" role="group" aria-label="Was zeigen">${NETZ_GRUPPEN.map(g => `<button type="button" class="nz-chip ${NZ.aus.has(g.id) ? 'aus' : ''}" data-nz-gruppe-knopf="${g.id}" aria-pressed="${!NZ.aus.has(g.id)}" title="${esc(g.titel)}"><span class="nz-punkt" style="--farbe:${g.farbe}"></span>${esc(g.kurz)}</button>`).join('')}</div>
+      <button type="button" class="knopf-leise klein nz-filter-knopf ${NZ.filterOffen ? 'an' : ''}" data-nz="filter" aria-expanded="${!!NZ.filterOffen}">${'<svg viewBox="0 0 24 24" class="dm-ic" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>'}Filter${extra ? ` <span class="nz-zahl-punkt">${extra}</span>` : ''}</button>
+      <span class="hinweis nz-zahl">${daten.knoten.length} Einträge · ${daten.kanten.length} Verbindungen</span>`;
+  };
+  const filterHtml = () => `<div class="nz-karte-kopf"><h2>Filter</h2><button type="button" class="icon-knopf" data-nz="filter" aria-label="Filter schließen">×</button></div>
+      ${abenteuer.length ? `<label class="feld"><span>Nur aus Abenteuer</span><select id="nz-ab">${auswahlOptionen([['', 'Alle Einträge'], ...abenteuer.map(a => [a.id, a.titel || 'Abenteuer'])], NZ.ab)}</select></label>` : ''}
+      <h3>Arten der Beziehung</h3>
+      <div class="nz-chips nz-art-chips">${[...NETZ_ARTEN, { id: 'ohne', titel: 'Ohne Art', kurz: 'Ohne Art', farbe: '' }].map(a => `<button type="button" class="nz-chip ${NZ.artAus.has(a.id) ? 'aus' : ''}" data-nz-artfilter-knopf="${a.id}" aria-pressed="${!NZ.artAus.has(a.id)}" title="${esc(a.titel)}"><svg class="nz-linie" viewBox="0 0 20 6" aria-hidden="true"><line x1="1" y1="3" x2="19" y2="3" style="${a.farbe ? `stroke:${a.farbe}` : ''}" ${a.strich ? `stroke-dasharray="${a.strich}"` : ''}/></svg>${esc(a.kurz || a.titel)}</button>`).join('')}</div>
+      <h3>Mehr</h3>
+      <label class="schalter"><input type="checkbox" data-nz-opt="orte" ${NZ.orte ? 'checked' : ''}> Aufenthaltsorte als Verbindung</label>
+      <label class="schalter"><input type="checkbox" data-nz-opt="einzeln" ${NZ.einzeln ? 'checked' : ''}> Einträge ohne Verbindung</label>
+      <label class="schalter"><input type="checkbox" data-nz-opt="funktion" ${NZ.funktion ? 'checked' : ''}> NPCs nach Funktion färben ${npcFunktionHilfeKnopf()}</label>
+      ${NZ.funktion ? `<ul class="nz-gruppen nz-funktionen">${NPC_FUNKTIONEN.map(x => `<li><span class="nz-punkt" style="--farbe:${x.farbe}"></span>${esc(x.name)}</li>`).join('')}</ul>` : ''}
+      <p class="hinweis erkl">Verbindungen entstehen von selbst aus den @-Erwähnungen in den Texten, z. B. „schuldet @Gorrik Rabenschnabel Geld“. Die Art erkennt die App an Wörtern wie „Bruder“ oder „hasst“; tippe eine Linie an, um sie selbst festzulegen. Doppelklick öffnet einen Eintrag, verschobene Knoten bleiben angeheftet.</p>`;
+  const artChip = k => { const art = netzArt(k.art), gesetzt = W().netz?.arten?.[k.key] !== undefined;
+    return `<button type="button" class="nz-art-chip ${art ? '' : 'leer'}" data-nz-artwahl="${esc(k.key)}" ${art ? `style="--art:${art.farbe}"` : ''} title="Art der Beziehung ändern${gesetzt ? '' : ' (von der App erkannt)'}">${art ? esc(art.kurz || art.titel) : 'Art wählen'}${gesetzt || !art ? '' : '<span class="nz-auto">auto</span>'}<span aria-hidden="true"> ▾</span></button>`; };
   const seite = () => {
     const el = $('#nz-seite', m), e = NZ.wahl && W().eintraege.find(x => x.id === NZ.wahl);
-    if (e) {
-      const ks = daten.kanten.filter(k => k.a === e.id || k.b === e.id);
-      const andere = id => W().eintraege.find(x => x.id === id);
-      el.innerHTML = `<div class="nz-kopf">${bildVon(e) ? `<img data-bild="${esc(bildVon(e))}" alt="" class="nz-bild">` : ''}<div><h2>${esc(anzeigeName(e))}</h2><p class="hinweis">${esc(ARTEN[e.art]?.titel || '')}${e.felder?.rolle ? ' · ' + esc(e.felder.rolle) : ''}</p></div></div>
-        <div class="knopfreihe"><button type="button" class="knopf" data-nz="oeffnen">Öffnen</button>${W().netz?.lagen?.[e.id] ? '<button type="button" class="knopf-leise" data-nz="loesen" title="Wieder frei anordnen lassen">Nicht mehr anheften</button>' : ''}<button type="button" class="knopf-leise" data-nz="zurueck">Alle zeigen</button></div>
-        <h3>${ks.length ? `${ks.length} Verbindung${ks.length === 1 ? '' : 'en'}` : 'Keine Verbindungen'}</h3>
-        ${ks.length ? `<ul class="nz-liste">${ks.map(k => { const o = andere(k.a === e.id ? k.b : k.a); if (!o) return '';
-          const art = netzArt(k.art), auto = netzArt(k.artAuto);
-          return `<li><button type="button" class="link-knopf" data-nz-wahl="${o.id}"><span class="nz-punkt" style="--farbe:${netzGruppe(o.art).farbe}"></span>${esc(anzeigeName(o))}</button>
-            ${k.nurOrt ? '' : `<label class="nz-art-wahl" ${art ? `style="--art:${art.farbe}"` : ''}><span class="unsichtbar">Art der Beziehung zu ${esc(anzeigeName(o))}</span><select data-nz-art="${esc(k.key)}">
-              <option value="" ${W().netz?.arten?.[k.key] === undefined ? 'selected' : ''}>${auto ? `Erkannt: ${esc(auto.titel)}` : 'Keine Art erkannt'}</option>
-              ${NETZ_ARTEN.map(a => `<option value="${a.id}" ${W().netz?.arten?.[k.key] === a.id ? 'selected' : ''}>${esc(a.titel)}</option>`).join('')}
-              <option value="-" ${W().netz?.arten?.[k.key] === '' ? 'selected' : ''}>Ohne Art</option></select></label>`}
-            ${k.belege.map(b => `<p class="nz-beleg"><span class="hinweis">${b.ort ? esc(b.feld) : `${esc(anzeigeName(andere(b.von) || {}))} · ${esc(b.feld)}`}</span>${b.satz ? `<br>„${esc(b.satz)}“` : ''}</p>`).join('')}</li>`; }).join('')}</ul>`
-        : `<p class="hinweis">Erwähne andere Einträge mit @ in den Texten dieses Eintrags oder erwähne ihn in anderen, dann entstehen hier Verbindungen.</p>`}`;
-      bilderEinsetzen(el);
-      return;
-    }
-    const kurz = [
-      NETZ_GRUPPEN.filter(g => NZ.aus.has(g.id)).map(g => g.titel).join(', '),
-      NZ.artAus.size ? `${NZ.artAus.size} ${NZ.artAus.size === 1 ? 'Beziehungsart' : 'Beziehungsarten'} aus` : '',
-      NZ.ab ? `nur „${abenteuer.find(a => a.id === NZ.ab)?.titel || 'Abenteuer'}“` : '',
-      NZ.orte ? 'mit Aufenthaltsorten' : '', NZ.einzeln ? 'mit Einzelnen' : '', NZ.funktion ? 'nach Funktion gefärbt' : ''].filter(Boolean);
-    const ausGruppen = NETZ_GRUPPEN.some(g => NZ.aus.has(g.id));
-    el.innerHTML = `<details class="nz-filter" ${NZ.filterOffen ? 'open' : ''}><summary><h2>Anzeigen</h2><span class="nz-filter-kurz">${kurz.length ? `${ausGruppen ? 'Ohne ' : ''}${esc(kurz.join(' · '))}` : 'Alles sichtbar'}</span></summary>
-      <ul class="nz-gruppen">${NETZ_GRUPPEN.map(g => `<li><label class="schalter"><input type="checkbox" data-nz-gruppe="${g.id}" ${NZ.aus.has(g.id) ? '' : 'checked'}> <span class="nz-punkt" style="--farbe:${g.farbe}"></span>${esc(g.titel)}</label></li>`).join('')}</ul>
-      ${abenteuer.length ? `<label class="feld"><span>Nur aus Abenteuer</span><select id="nz-ab">${auswahlOptionen([['', 'Alle Einträge'], ...abenteuer.map(a => [a.id, a.titel || 'Abenteuer'])], NZ.ab)}</select></label>` : ''}
-      <h3 class="nz-art-titel">Art der Beziehung</h3>
-      <ul class="nz-gruppen nz-arten">${[...NETZ_ARTEN, { id: 'ohne', titel: 'Ohne Art', farbe: '' }].map(a => `<li><label class="schalter"><input type="checkbox" data-nz-artfilter="${a.id}" ${NZ.artAus.has(a.id) ? '' : 'checked'}> <svg class="nz-linie" viewBox="0 0 28 6" aria-hidden="true"><line x1="1" y1="3" x2="27" y2="3" style="${a.farbe ? `stroke:${a.farbe}` : ''}" ${a.strich ? `stroke-dasharray="${a.strich}"` : ''}/></svg>${esc(a.titel)}</label></li>`).join('')}</ul>
-      <p class="hinweis erkl">Die Art wird aus der Textstelle erkannt, z. B. „schuldet“, „Bruder“, „hasst“. Wähle einen Eintrag an, um sie je Verbindung selbst festzulegen.</p>
-      <label class="schalter"><input type="checkbox" data-nz-opt="orte" ${NZ.orte ? 'checked' : ''}> Aufenthaltsorte und Oberorte als Verbindung</label>
-      <label class="schalter"><input type="checkbox" data-nz-opt="einzeln" ${NZ.einzeln ? 'checked' : ''}> Einträge ohne Verbindung zeigen</label>
-      <label class="schalter"><input type="checkbox" data-nz-opt="funktion" ${NZ.funktion ? 'checked' : ''}> NPCs nach Funktion färben ${npcFunktionHilfeKnopf()}</label>
-      </details>
-      ${NZ.funktion ? `<ul class="nz-gruppen nz-funktionen">${NPC_FUNKTIONEN.map(x => `<li><span class="nz-punkt" style="--farbe:${x.farbe}"></span>${esc(x.name)} <span class="hinweis">${esc(x.kurz)}</span></li>`).join('')}<li><span class="nz-punkt" style="--farbe:${NETZ_GRUPPEN[0].farbe}"></span>ohne Funktion</li></ul>` : ''}
-      <p class="hinweis">${daten.knoten.length} Einträge, ${daten.kanten.length} Verbindungen. Sie entstehen von selbst aus den @-Erwähnungen in den Texten, z. B. „schuldet @Gorrik Rabenschnabel Geld“.</p>
-      <p class="hinweis erkl">Anklicken zeigt die Verbindungen samt Textstelle, Doppelklick öffnet den Eintrag. Verschobene Knoten bleiben angeheftet.</p>`;
+    leiste();
+    if (NZ.filterOffen) { el.hidden = false; el.classList.add('nz-filterkarte'); el.innerHTML = filterHtml(); return; }
+    el.classList.remove('nz-filterkarte');
+    if (!e) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    const ks = daten.kanten.filter(k => k.a === e.id || k.b === e.id);
+    const andere = id => W().eintraege.find(x => x.id === id);
+    el.innerHTML = `<div class="nz-karte-kopf nz-kopf">${bildVon(e) ? `<img data-bild="${esc(bildVon(e))}" alt="" class="nz-bild">` : ''}<div class="nz-kopf-text"><h2>${esc(anzeigeName(e))}</h2><p class="hinweis">${esc(ARTEN[e.art]?.titel || '')}${e.felder?.rolle ? ' · ' + esc(e.felder.rolle) : ''}</p></div>
+        <button type="button" class="icon-knopf" data-nz="zurueck" aria-label="Schließen" title="Schließen (Esc)">×</button></div>
+      <div class="knopfreihe"><button type="button" class="knopf klein" data-nz="oeffnen">Öffnen</button>${W().netz?.lagen?.[e.id] ? '<button type="button" class="knopf-leise klein" data-nz="loesen" title="Wieder frei anordnen lassen">Nicht mehr anheften</button>' : ''}</div>
+      <h3>${ks.length ? `${ks.length} Verbindung${ks.length === 1 ? '' : 'en'}` : 'Keine Verbindungen'}</h3>
+      ${ks.length ? `<ul class="nz-liste">${ks.map(k => { const o = andere(k.a === e.id ? k.b : k.a); if (!o) return '';
+        const belege = k.belege.filter(b => b.satz);
+        return `<li><div class="nz-zeile"><button type="button" class="link-knopf" data-nz-wahl="${o.id}"><span class="nz-punkt" style="--farbe:${netzGruppe(o.art).farbe}"></span>${esc(anzeigeName(o))}</button>${k.nurOrt ? '<span class="hinweis">Aufenthalt</span>' : artChip(k)}</div>
+          ${belege.length ? `<p class="nz-beleg" title="${esc(belege.map(b => `${anzeigeName(andere(b.von) || {})} · ${b.feld}`).join('\n'))}">„${esc(belege[0].satz)}“${belege.length > 1 ? ` <span class="hinweis">+${belege.length - 1}</span>` : ''}</p>` : ''}</li>`; }).join('')}</ul>`
+      : `<p class="hinweis">Erwähne andere Einträge mit @ in den Texten, dann entstehen hier Verbindungen.</p>`}`;
+    bilderEinsetzen(el);
+  };
+  // Art einer Verbindung wählen (aus der Liste oder durch Antippen der Linie)
+  const artWaehlen = async key => {
+    const k = daten.kanten.find(x => x.key === key); if (!k || k.nurOrt) return;
+    const gesetzt = W().netz?.arten?.[key], auto = netzArt(k.artAuto);
+    const name = id => anzeigeName(W().eintraege.find(x => x.id === id) || {});
+    const opt = (wert, titel, farbe, aktiv, unter = '') => `<button type="button" class="nz-art-option ${aktiv ? 'aktiv' : ''}" data-wert="${wert}"><svg class="nz-linie" viewBox="0 0 28 6" aria-hidden="true"><line x1="1" y1="3" x2="27" y2="3" style="${farbe ? `stroke:${farbe}` : ''}"/></svg><span>${esc(titel)}${unter ? `<small>${esc(unter)}</small>` : ''}</span></button>`;
+    const wahl = await modal(`<h2 id="modal-titel">Art der Beziehung</h2><p class="hinweis">${esc(name(k.a))} und ${esc(name(k.b))}</p>
+      <div class="nz-art-optionen">${opt('', 'Automatisch', auto?.farbe, gesetzt === undefined, auto ? `erkannt: ${auto.titel}` : 'nichts erkannt')}
+        ${NETZ_ARTEN.map(a => opt(a.id, a.titel, a.farbe, gesetzt === a.id)).join('')}${opt('-', 'Ohne Art', '', gesetzt === '')}</div>
+      <div class="knopfreihe rechts"><button type="button" class="knopf-leise" data-abbr>Abbrechen</button></div>`, (hg, zu) => {
+        hg.addEventListener('click', ev => { const b = ev.target.closest('[data-wert]'); if (b) zu(b.dataset.wert); else if (ev.target.closest('[data-abbr]')) zu(null); });
+        setTimeout(() => $('.nz-art-option.aktiv', hg)?.focus(), 30);
+      }, 'nz-art-dialog');
+    if (wahl === null || wahl === undefined) return;
+    const w = W(); w.netz ||= {}; w.netz.arten ||= {};
+    if (wahl === '') delete w.netz.arten[key]; else w.netz.arten[key] = wahl === '-' ? '' : wahl;
+    S.welt.aendern();
+    k.art = w.netz.arten[key] ?? k.artAuto;
+    zeichnen(); seite();
   };
   const neu = (mitAnordnen = true) => {
     netzMerken();
@@ -21711,7 +21784,6 @@ async function ansichtNetz(m) {
   if (!daten.knoten.length) welt.insertAdjacentHTML('beforeend', `<p class="netz-leer">${daten.alleKanten ? 'Mit diesen Filtern bleibt nichts übrig.' : 'Noch keine Verbindungen. Sobald du in Texten andere Einträge mit @ erwähnst, entsteht hier das Netz.'}</p>`);
 
   // Seitenleiste
-  m.addEventListener('toggle', ev => { if (ev.target.classList?.contains('nz-filter') && NZ.filterOffen !== ev.target.open) { NZ.filterOffen = ev.target.open; einst.set('netzFilterOffen', NZ.filterOffen); } }, true);
   m.addEventListener('change', ev => {
     const t = ev.target;
     if (t.dataset.nzGruppe) { t.checked ? NZ.aus.delete(t.dataset.nzGruppe) : NZ.aus.add(t.dataset.nzGruppe); neu(); }
@@ -21727,13 +21799,20 @@ async function ansichtNetz(m) {
     else if (t.dataset.nzOpt) { NZ[t.dataset.nzOpt] = t.checked; neu(); }
     else if (t.id === 'nz-ab') { NZ.ab = t.value; neu(); einpassen(); }
   });
-  const waehlen = id => { NZ.wahl = id; netzMerken(); zeichnen(); seite(); };
+  const waehlen = id => { NZ.wahl = id; if (id && NZ.filterOffen) { NZ.filterOffen = false; einst.set('netzFilterOffen', false); } netzMerken(); zeichnen(); seite(); };
   m.addEventListener('click', ev => {
+    const g = ev.target.closest('[data-nz-gruppe-knopf]');
+    if (g) { const id = g.dataset.nzGruppeKnopf; NZ.aus.has(id) ? NZ.aus.delete(id) : NZ.aus.add(id); neu(); return; }
+    const af = ev.target.closest('[data-nz-artfilter-knopf]');
+    if (af) { const id = af.dataset.nzArtfilterKnopf; NZ.artAus.has(id) ? NZ.artAus.delete(id) : NZ.artAus.add(id); neu(false); return; }
+    const aw = ev.target.closest('[data-nz-artwahl]');
+    if (aw) { artWaehlen(aw.dataset.nzArtwahl); return; }
     const b = ev.target.closest('[data-nz], [data-nz-wahl]'); if (!b) return;
     if (b.dataset.nzWahl) { waehlen(b.dataset.nzWahl); const k = daten.knoten.find(x => x.id === b.dataset.nzWahl); if (k) zentrieren(k); return; }
     const a = b.dataset.nz, e = NZ.wahl && W().eintraege.find(x => x.id === NZ.wahl);
     if (a === 'oeffnen' && e) eintragOeffnen(e);
     else if (a === 'zurueck') waehlen(null);
+    else if (a === 'filter') { NZ.filterOffen = !NZ.filterOffen; einst.set('netzFilterOffen', NZ.filterOffen); seite(); }
     else if (a === 'loesen' && e) { delete W().netz.lagen[e.id]; S.welt.aendern(); neu(); }
     else if (a === 'anordnen') { if (W().netz) W().netz.lagen = {}; NZ.pos.clear(); S.welt.aendern(); neu(); einpassen(); }
     else if (a === 'plus' || a === 'minus') zoomen(a === 'plus' ? 1.25 : 0.8);
@@ -21754,13 +21833,13 @@ async function ansichtNetz(m) {
   // Ziehen: Hintergrund verschiebt die Ansicht, ein Knoten wandert und wird angeheftet; zwei Finger zoomen
   const zeiger = new Map();
   let zug = null, pinch = null;
-  buehne.addEventListener('wheel', ev => { ev.preventDefault(); const r = buehne.getBoundingClientRect(); zoomen(ev.deltaY < 0 ? 1.12 : 1 / 1.12, ev.clientX - r.left, ev.clientY - r.top); }, { passive: false });
+  buehne.addEventListener('wheel', ev => { if (ev.target.closest('.netz-seitenleiste')) return; ev.preventDefault(); const r = buehne.getBoundingClientRect(); zoomen(ev.deltaY < 0 ? 1.12 : 1 / 1.12, ev.clientX - r.left, ev.clientY - r.top); }, { passive: false });
   buehne.addEventListener('pointerdown', ev => {
-    if (ev.target.closest('.netz-zoom')) return;
+    if (ev.target.closest('.netz-zoom, .netz-seitenleiste')) return;
     zeiger.set(ev.pointerId, [ev.clientX, ev.clientY]);
     if (zeiger.size === 2) { const [p1, p2] = [...zeiger.values()]; pinch = { d: Math.hypot(p1[0] - p2[0], p1[1] - p2[1]), s: sicht.s }; zug = null; return; }
     const kn = ev.target.closest('[data-nz-knoten]');
-    zug = { x: ev.clientX, y: ev.clientY, sx: sicht.x, sy: sicht.y, knoten: kn ? daten.knoten.find(k => k.id === kn.dataset.nzKnoten) : null, bewegt: false };
+    zug = { x: ev.clientX, y: ev.clientY, sx: sicht.x, sy: sicht.y, knoten: kn ? daten.knoten.find(k => k.id === kn.dataset.nzKnoten) : null, kante: kn ? null : ev.target.closest?.('[data-nz-kante]')?.dataset.nzKante, bewegt: false };
     if (zug.knoten) { zug.kx = zug.knoten.x; zug.ky = zug.knoten.y; }
     buehne.setPointerCapture(ev.pointerId);
   });
@@ -21779,13 +21858,12 @@ async function ansichtNetz(m) {
     } else { sicht.x = zug.sx + dx; sicht.y = zug.sy + dy; anwenden(); }
   });
   const linienNachziehen = kn => {
-    const byId = new Map(daten.knoten.map(k => [k.id, k])), linien = $$('.netz-kanten line', welt);
-    let i = 0;
+    const byId = new Map(daten.knoten.map(k => [k.id, k]));
     for (const k of daten.kanten) {
+      if (k.a !== kn.id && k.b !== kn.id) continue;
       const a = byId.get(k.a), b = byId.get(k.b); if (!a || !b) continue;
-      const l = linien[i++]; if (!l || (k.a !== kn.id && k.b !== kn.id)) continue;
-      l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', b.x); l.setAttribute('y2', b.y);
-      const t = l.nextElementSibling; if (t?.tagName === 'text') { t.setAttribute('x', (a.x + b.x) / 2); t.setAttribute('y', (a.y + b.y) / 2 - 5); }
+      for (const l of welt.querySelectorAll(`[data-kk="${CSS.escape(k.key)}"], [data-nz-kante="${CSS.escape(k.key)}"]`)) { l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', b.x); l.setAttribute('y2', b.y); }
+      const t = welt.querySelector(`[data-kt="${CSS.escape(k.key)}"]`); if (t) { t.setAttribute('x', (a.x + b.x) / 2); t.setAttribute('y', (a.y + b.y) / 2 - 5); }
     }
   };
   const loslassen = ev => {
@@ -21798,12 +21876,13 @@ async function ansichtNetz(m) {
       W().netz.lagen[z.knoten.id] = [Math.round(z.knoten.x), Math.round(z.knoten.y)];
       z.knoten.fest = true; NZ.pos.set(z.knoten.id, [z.knoten.x, z.knoten.y]);
       S.welt.aendern(); zeichnen(); if (NZ.wahl === z.knoten.id) seite();
-    } else if (!z.bewegt) waehlen(z.knoten ? z.knoten.id : null);
+    } else if (!z.bewegt && z.kante) setTimeout(() => artWaehlen(z.kante), ev.pointerType === 'mouse' ? 0 : 450);   // nach dem Tippen folgt noch ein Maus-Ersatzklick, der den Dialog sonst gleich schließt
+    else if (!z.bewegt) waehlen(z.knoten ? z.knoten.id : null);
   };
   buehne.addEventListener('pointerup', loslassen);
   buehne.addEventListener('pointercancel', loslassen);
-  buehne.addEventListener('dblclick', ev => { const kn = ev.target.closest('[data-nz-knoten]'); const e = kn && W().eintraege.find(x => x.id === kn.dataset.nzKnoten); if (e) eintragOeffnen(e); });
-  buehne.addEventListener('keydown', ev => { if (ev.key === 'Escape') waehlen(null); if (ev.key === '+') zoomen(1.25); if (ev.key === '-') zoomen(.8); });
+  buehne.addEventListener('dblclick', ev => { if (ev.target.closest('.netz-seitenleiste')) return; const kn = ev.target.closest('[data-nz-knoten]'); const e = kn && W().eintraege.find(x => x.id === kn.dataset.nzKnoten); if (e) eintragOeffnen(e); });
+  buehne.addEventListener('keydown', ev => { if (ev.target.closest('.netz-seitenleiste') && ev.key !== 'Escape') return; if (ev.key === 'Escape') waehlen(null); if (ev.key === '+') zoomen(1.25); if (ev.key === '-') zoomen(.8); });
   // Sprung von einem Eintrag hierher: auswählen und in die Mitte holen, notfalls Filter lockern
   if (NZ.springen) {
     const id = NZ.springen; NZ.springen = null;
